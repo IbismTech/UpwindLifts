@@ -1,9 +1,14 @@
 # Upwind Lifts
 
-Car-swap board for downwind kiters (and wingers, SUPers…). Everyone meets at the end of the run, leaves a car, drives together to the start, kites back, then uses the car they left to fetch the other one.
+Car-swap board for downwinders (kiting, foiling, paddling). Everyone meets at the finish carpark, leaves a car, drives together to the start, rides back, then uses the car they left to fetch the other one.
 
-- **Spots first:** "Find downwinders near me" uses the phone's location, or pick from the list. Add new runs in `window.SPOTS` near the bottom of `index.html`.
-- **I'm doing the run:** post a meeting time and how flexible you are (1 min – 1 hr). Runs within both people's flexibility are suggested, and you join with one tap. 2+ cars = good to go.
-- **Bludge a lift:** small secondary option for people with no car; they can ask to tag along on a run.
-- **Sponsor ads:** add local businesses in `window.ADS` (a placeholder shows until then).
-- **Data:** Firebase Firestore (free tier), anonymous sign-in, no accounts. `firestore.rules` = security rules. With no Firebase config it runs in local demo mode.
+- **Spots:** "Find downwinders near me" or pick from the list. Built-ins in `window.SPOTS`; the crew can add more in the app.
+- **Sport:** each person picks kiting / foiling / paddling; runs are matched within the same sport (toggle to see all).
+- **I'm doing the run:** post a meeting time + flexibility (1 min – 1 hr); matching runs are suggested; 2+ cars = good to go.
+- **Can't ride but can run people down:** offer a shuttle with seats; anyone grabs a seat (no car swap needed).
+- **Bludge a lift:** small option for people with no car.
+- **Run chat**, **profile photos** (face or car), **push alerts** via the free ntfy app.
+- **Wind:** hourly forecast (knots) from Open-Meteo for the meeting carpark, plus each day's peak and the forecast at each run's time.
+- **Pictures:** set `window.IMAGES` (logo, kite, foil, paddle) to your own image files.
+- **Sponsor ads:** `window.ADS`.
+- **Data:** Firebase Firestore (free tier), anonymous sign-in. `firestore.rules` = security rules. No Firebase config = local demo mode.
