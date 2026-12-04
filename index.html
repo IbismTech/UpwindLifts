@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e6e8c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Upwind Lifts">
+<title>Upwind Lifts – downwinder car swaps</title>
+<style>
+  :root{
+    --sea:#0e6e8c; --sea-dark:#0a5268; --sea-soft:#e2f3f7; --sky:#4fb3d9;
+    --sand:#f5efe4; --sand-dark:#e5dac6; --ink:#17262c; --muted:#5d6e74;
+    --kite:#ff6a3d; --kite-soft:#fff0ea; --ok:#2b8a57; --ok-soft:#e5f5ec;
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--sand);color:var(--ink);font-size:16px;line-height:1.4;
+    padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+  body.picking{padding-bottom:20px}
+  header{background:linear-gradient(170deg,var(--sky) 0%,var(--sea) 70%);color:#fff;
+    padding:calc(14px + env(safe-area-inset-top)) 18px 0}
+  .hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  header h1{margin:0;font-size:1.3rem;letter-spacing:.2px}
+  .spot-btn{margin:4px 0 0;background:none;border:none;color:#fff;font:inherit;font-size:.92rem;padding:2px 0;cursor:pointer;text-align:left;opacity:.95}
+  .spot-btn u{text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.7);margin-left:4px;font-size:.8rem;opacity:.9}
+  .me-btn{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;
+    border-radius:20px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer;white-space:nowrap;max-width:45%;overflow:hidden;text-overflow:ellipsis}
+  .wave{display:block;width:100%;height:28px;margin-top:10px}
+  .demo{background:#fff4d6;color:#7a5a00;font-size:.82rem;text-align:center;padding:6px 12px}
+  main{max-width:620px;margin:0 auto;padding:4px 14px}
+  .how{font-size:.85rem;color:var(--muted);margin:8px 2px 0}
+  .days{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+  .days::-webkit-scrollbar{display:none}
+  .day{flex:0 0 auto;border:1.5px solid var(--sand-dark);background:#fff;border-radius:12px;
+    padding:7px 12px;text-align:center;cursor:pointer;font:inherit;color:var(--ink);min-width:62px}
+  .day b{display:block;font-size:.95rem}
+  .day span{font-size:.75rem;color:var(--muted)}
+  .day.on{background:var(--sea);border-color:var(--sea);color:#fff}
+  .day.on span{color:#d8f0f7}
+  .day .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--kite);margin-left:4px;vertical-align:middle}
+  h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:18px 2px 8px}
+  .card{background:#fff;border-radius:var(--r);padding:14px;margin:0 0 10px;
+    box-shadow:0 1px 2px rgba(0,0,0,.05),0 2px 10px rgba(14,110,140,.06)}
+  .card.mine{border:2px solid var(--kite)}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .time{font-size:1.5rem;font-weight:800;color:var(--sea-dark);letter-spacing:-.5px}
+  .time.sm{font-size:1.15rem}
+  .flex-tag{font-size:.78rem;font-weight:600;color:var(--muted);background:var(--sand);border-radius:8px;padding:2px 7px;margin-left:6px;vertical-align:middle;letter-spacing:0}
+  .state{font-size:.82rem;font-weight:700;border-radius:20px;padding:4px 10px;white-space:nowrap}
+  .state.go{background:var(--ok-soft);color:var(--ok)}
+  .state.wait{background:var(--kite-soft);color:#a8431c}
+  .people{display:flex;gap:5px;margin:10px 0 2px;flex-wrap:wrap}
+  .p{font-size:.82rem;border-radius:8px;padding:4px 9px;font-weight:600;background:var(--sea-soft);color:var(--sea-dark)}
+  .p.me{background:var(--sea);color:#fff}
+  .p.bludger{background:#f3ede2;color:#7d6a4a}
+  .note{font-size:.88rem;color:var(--muted);margin-top:6px}
+  .nudge{font-size:.85rem;background:var(--kite-soft);color:#9a3a17;border-radius:10px;padding:8px 10px;margin-top:10px}
+  .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+  .btn{border:none;border-radius:11px;padding:11px 14px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
+  .btn.primary{background:var(--kite);color:#fff}
+  .btn.sea{background:var(--sea);color:#fff}
+  .btn.ghost{background:#fff;border:1.5px solid var(--sand-dark);color:var(--sea-dark)}
+  .btn.small{padding:7px 11px;min-height:36px;font-size:.88rem}
+  .btn.grow{flex:1}
+  .btn:disabled{opacity:.45}
+  .linkish{background:none;border:none;color:var(--muted);font:inherit;font-size:.85rem;text-decoration:underline;cursor:pointer;padding:4px}
+  .empty{text-align:center;color:var(--muted);padding:22px 10px;font-size:.95rem}
+  .empty .big{font-size:2rem;display:block;margin-bottom:4px}
+  .contact{display:flex;gap:6px;flex-wrap:wrap}
+  .person-line{font-size:.9rem;margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .match{margin-top:10px;background:var(--ok-soft);border-radius:10px;padding:10px}
+  .match p{margin:0 0 8px;font-size:.92rem}
+  /* ads */
+  .ad{display:flex;gap:12px;align-items:center;background:#fff;border:1.5px dashed var(--sand-dark);border-radius:var(--r);padding:12px 14px;margin:16px 0 10px;text-decoration:none;color:var(--ink)}
+  .ad.real{border-style:solid}
+  .ad img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:0 0 auto}
+  .ad .ad-ico{width:52px;height:52px;border-radius:10px;background:var(--sea-soft);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex:0 0 auto}
+  .ad b{display:block;font-size:.95rem}
+  .ad span{font-size:.85rem;color:var(--muted)}
+  .ad small{display:block;font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:2px}
+  /* bottom bar */
+  .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(245,239,228,.96);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    border-top:1px solid var(--sand-dark);padding:10px 14px calc(6px + env(safe-area-inset-bottom))}
+  .bar-in{max-width:620px;margin:0 auto;text-align:center}
+  .bar .btn{width:100%;padding:15px;font-size:1.05rem}
+  /* spot picker */
+  #picker{display:none}
+  body.picking #picker{display:block}
+  body.picking #board, body.picking .bar{display:none}
+  .spot{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;width:100%;font:inherit;text-align:left;border:none;color:var(--ink)}
+  .spot b{display:block}
+  .spot span{font-size:.85rem;color:var(--muted)}
+  .spot .km{font-size:.8rem;color:var(--sea-dark);font-weight:700;white-space:nowrap}
+  .locate{width:100%;font-size:1.05rem;padding:15px;margin:14px 0 6px}
+  .loc-msg{font-size:.88rem;color:var(--muted);text-align:center;min-height:1.2em;margin-bottom:6px}
+  /* sheets */
+  .modal{position:fixed;inset:0;background:rgba(12,35,44,.45);display:none;align-items:flex-end;justify-content:center;z-index:10}
+  .modal.open{display:flex}
+  .sheet{background:#fff;width:100%;max-width:620px;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
+  .sheet h3{margin:0 0 4px;color:var(--sea-dark);font-size:1.15rem}
+  .sheet .sub{margin:0 0 10px;color:var(--muted);font-size:.9rem}
+  label{display:block;font-size:.84rem;color:var(--muted);font-weight:600;margin:12px 0 4px}
+  input{width:100%;font:inherit;color:var(--ink);background:#fbfaf7;border:1.5px solid var(--sand-dark);
+    border-radius:10px;padding:11px 12px;min-height:46px;-webkit-appearance:none;appearance:none}
+  input:focus{outline:none;border-color:var(--sea);box-shadow:0 0 0 3px var(--sea-soft);background:#fff}
+  .sheet .btn{width:100%;margin-top:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1.5px solid var(--sand-dark);background:#fff;border-radius:20px;padding:8px 12px;font:inherit;font-size:.9rem;color:var(--ink);cursor:pointer;min-height:40px}
+  .chip.on{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:700}
+  .hint{font-size:.8rem;color:var(--muted);margin-top:6px}
+  .err{color:#a3261a;font-size:.88rem;margin-top:8px;min-height:1em}
+  .toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;
+    padding:10px 16px;border-radius:20px;font-size:.9rem;opacity:0;transition:opacity .25s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}
+  .toast.show{opacity:1}
+  .status{font-size:.78rem;color:var(--muted);text-align:center;margin:14px 0 4px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hrow">
+    <div>
+      <h1>🪁 Upwind Lifts</h1>
+      <button class="spot-btn" id="spotBtn" type="button"></button>
+    </div>
+    <button class="me-btn" id="meBtn" type="button">👤 Set name</button>
+  </div>
+  <svg class="wave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 14 C 50 2, 100 2, 150 12 S 250 26, 300 12 S 370 4, 400 10 L400 28 L0 28 Z" fill="#9fd8ea" opacity=".5"/>
+    <path d="M0 20 C 60 10, 110 10, 170 18 S 280 30, 330 18 S 380 12, 400 16 L400 28 L0 28 Z" fill="#f5efe4"/>
+  </svg>
+</header>
+<div class="demo" id="demoBanner" hidden>Demo mode – runs are only saved on this device until Firebase is connected.</div>
+
+<main>
+  <!-- SPOT PICKER -->
+  <section id="picker">
+    <button class="btn sea locate" id="locateBtn" type="button">📍 Find downwinders near me</button>
+    <div class="loc-msg" id="locMsg"></div>
+    <h2>Or pick a run</h2>
+    <div id="spotList"></div>
+    <div id="adPicker"></div>
+  </section>
+
+  <!-- BOARD -->
+  <section id="board">
+    <p class="how" id="how"></p>
+    <div class="days" id="days"></div>
+
+    <div id="myBludge"></div>
+
+    <h2>Runs</h2>
+    <div id="runs"><div class="empty">Loading…</div></div>
+
+    <div id="adBoard"></div>
+
+    <div id="bludgeHead"></div>
+    <div id="bludgers"></div>
+
+    <p class="status" id="status"></p>
+  </section>
+</main>
+
+<div class="bar">
+  <div class="bar-in">
+    <button class="btn primary" id="runBtn" type="button">🪁 I'm doing the run – find a car buddy</button>
+    <button class="linkish" id="bludgeBtn" type="button">No car & in a massive hurry? Bludge a lift</button>
+  </div>
+</div>
+
+<!-- Profile -->
+<div class="modal" id="meModal">
+  <div class="sheet">
+    <h3>Who are you?</h3>
+    <p class="sub">Saved on this phone so you only enter it once. Your mobile is shown to people on the same run.</p>
+    <label for="meName">Name</label>
+    <input id="meName" autocomplete="given-name" placeholder="e.g. Hebo">
+    <label for="mePhone">Mobile</label>
+    <input id="mePhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="04xx xxx xxx">
+    <div class="err" id="meErr"></div>
+    <button class="btn primary" id="meSave" type="button">Save</button>
+  </div>
+</div>
+
+<!-- Run -->
+<div class="modal" id="runModal">
+  <div class="sheet">
+    <h3>🪁 I'm doing the run</h3>
+    <p class="sub" id="runSub"></p>
+    <label for="runTime">Meeting at the carpark at</label>
+    <input id="runTime" type="time" step="300">
+    <label>How flexible are you on time?</label>
+    <div class="chips" id="runFlex"></div>
+    <div class="hint" id="runFlexHint"></div>
+    <div id="runMatches"></div>
+    <label for="runNote">Note (optional)</label>
+    <input id="runNote" maxlength="80" placeholder="e.g. white Hilux, roof racks, room for 2 boards">
+    <div class="err" id="runErr"></div>
+    <button class="btn primary" id="runSave" type="button">Post my run</button>
+    <button class="btn ghost" data-close type="button">Cancel</button>
+  </div>
+</div>
+
+<!-- Bludge -->
+<div class="modal" id="bludgeModal">
+  <div class="sheet">
+    <h3>😅 Massive hurry – bludge a lift</h3>
+    <p class="sub" id="bludgeSub"></p>
+    <label for="bludgeTime">Want to leave around</label>
+    <input id="bludgeTime" type="time" step="300">
+    <label>How flexible are you on time?</label>
+    <div class="chips" id="bludgeFlex"></div>
+    <div class="hint" id="bludgeFlexHint"></div>
+    <div id="bludgeMatches"></div>
+    <div class="err" id="bludgeErr"></div>
+    <button class="btn sea" id="bludgeSave" type="button">Post that I'm bludging</button>
+    <button class="btn ghost" data-close type="button">Cancel</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!--
+  ================= SETTINGS YOU CAN EDIT =================
+-->
+<script>
+/* 1) Firebase web config – paste from Firebase console (Project settings → Your apps → Web app).
+      Leave empty for demo mode. */
+window.FIREBASE_CONFIG = {apiKey: "AIzaSyBivvPs0wamD_eL_BjE-GykH9EvbkQzzss",
+  authDomain: "upwind-lifts.firebaseapp.com",
+  projectId: "upwind-lifts",
+  storageBucket: "upwind-lifts.firebasestorage.app",
+  messagingSenderId: "68673296543",
+  appId: "1:68673296543:web:48f66dedeca5883f456aaa"
+};
+
+/* 2) Downwind runs. Add a new block for each new spot.
+      meet   = where everyone meets and leaves the "swap" car (the END of the run)
+      launch = where you drive to and rig (the START of the run)
+      lat/lng = the meeting carpark (used for "near me") */
+window.SPOTS = [
+  { id:'trigg-floreat', name:'Floreat → Trigg', region:'Perth',
+    meet:'Trigg 3rd carpark', launch:'Floreat Beach', lat:-31.8772, lng:115.7517 }
+];
+
+/* 3) Local sponsor ads. Leave empty to show a small "your shop here" placeholder.
+      Example: { name:'Shop name', text:'Short line about the deal', url:'https://...', img:'logo.png', spots:['trigg-floreat'] }
+      Leave out "spots" to show the ad everywhere. */
+window.ADS = [
+];
+window.SHOW_AD_PLACEHOLDER = true;
+</script>
+
+<script type="module">
+const FLEX_OPTS = [1,5,10,15,30,45,60];
+const FLEX_DEFAULT = 15;
+const NEAR_KM = 40;
+const MAX_IN_RUN = 8;
+const SPOTS = window.SPOTS || [];
+const $ = id => document.getElementById(id);
+
+/* ---------- helpers ---------- */
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const toMin = t => { const [h,m] = (t||'0:0').split(':').map(Number); return h*60+m; };
+const nice = t => { let [h,m] = t.split(':').map(Number); const ap = h>=12?'pm':'am'; h = h%12||12; return h+':'+pad(m)+ap; };
+const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const el = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text!=null) e.textContent = text; return e; };
+const rid = () => Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const flexOf = x => (x && Number.isFinite(x.flex)) ? x.flex : 30;
+const fits = (a, b) => Math.abs(toMin(a.time)-toMin(b.time)) <= Math.min(flexOf(a), flexOf(b));
+const flexLabel = m => m===60 ? '±1 hr' : '±'+m+' min';
+const safeUrl = u => (typeof u==='string' && /^https:\/\//i.test(u)) ? u : null;
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),2600); }
+function intlPhone(p){ let d=(p||'').replace(/[^\d+]/g,''); if(d.startsWith('+')) return d.slice(1); if(d.startsWith('0')) return '61'+d.slice(1); return d; }
+function contactBtns(phone, msg){
+  const wrap = el('div','contact');
+  if(!phone) return wrap;
+  const sms = el('a','btn ghost small','💬 Text');  sms.href = 'sms:'+phone.replace(/\s/g,'')+'?&body='+encodeURIComponent(msg);
+  const wa  = el('a','btn ghost small','WhatsApp');  wa.href = 'https://wa.me/'+intlPhone(phone)+'?text='+encodeURIComponent(msg); wa.target='_blank'; wa.rel='noopener';
+  const call= el('a','btn ghost small','📞');  call.href = 'tel:'+phone.replace(/\s/g,''); call.setAttribute('aria-label','Call');
+  wrap.append(sms, wa, call);
+  return wrap;
+}
+function nextSlot(){ const d=new Date(); let m=d.getHours()*60+d.getMinutes(); m=Math.ceil((m+10)/15)*15; if(m>=24*60) m=23*60+45; return pad(Math.floor(m/60))+':'+pad(m%60); }
+function km(a,b,c,d){ const R=6371, r=x=>x*Math.PI/180; const dl=r(c-a), dn=r(d-b);
+  const h=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
+
+/* ---------- data layer: Firebase or local demo ---------- */
+async function makeFirebaseDB(cfg){
+  const V = '10.12.2';
+  const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+  const fs = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+  const au = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
+  const app = initializeApp(cfg);
+  const db = fs.getFirestore(app);
+  const auth = au.getAuth(app);
+  const user = await new Promise((res, rej) => {
+    const off = au.onAuthStateChanged(auth, u => { if(u){ off(); res(u); } });
+    au.signInAnonymously(auth).catch(rej);
+  });
+  const runs = fs.collection(db,'runs'), bl = fs.collection(db,'bludges');
+  const edit = (id, fn) => fs.runTransaction(db, async tx => {
+    const ref = fs.doc(db,'runs',id); const snap = await tx.get(ref);
+    if(!snap.exists()) throw new Error('That run was cancelled.');
+    const patch = fn(snap.data()); if(patch==='DELETE') tx.delete(ref); else if(patch) tx.update(ref, patch);
+  });
+  return {
+    uid: user.uid,
+    subscribe(fromDate, cb){
+      let A=[], B=[];
+      const u1 = fs.onSnapshot(fs.query(runs, fs.where('date','>=',fromDate)), s => { A = s.docs.map(d=>({id:d.id, ...d.data()})); cb(A,B); }, e => cb(null,null,e));
+      const u2 = fs.onSnapshot(fs.query(bl,   fs.where('date','>=',fromDate)), s => { B = s.docs.map(d=>({id:d.id, ...d.data()})); cb(A,B); }, e => cb(null,null,e));
+      return () => { u1(); u2(); };
+    },
+    addRun: r => fs.addDoc(runs, {...r, createdAt: Date.now()}),
+    deleteRun: id => fs.deleteDoc(fs.doc(db,'runs',id)),
+    editRun: edit,
+    addBludge: r => fs.addDoc(bl, {...r, createdAt: Date.now()}),
+    deleteBludge: id => fs.deleteDoc(fs.doc(db,'bludges',id))
+  };
+}
+
+function makeDemoDB(){
+  const KEY='uwl_demo_db';
+  const load = () => store.get(KEY) || {runs:{}, bludges:{}};
+  const listeners = new Set();
+  const save = d => { store.set(KEY,d); listeners.forEach(f=>f()); };
+  window.addEventListener('storage', e => { if(e.key===KEY) listeners.forEach(f=>f()); });
+  let uid = store.get('uwl_demo_uid'); if(!uid){ uid = rid(); store.set('uwl_demo_uid', uid); }
+  return {
+    uid,
+    subscribe(fromDate, cb){
+      const f = () => { const d=load();
+        cb(Object.entries(d.runs).map(([id,v])=>({id,...v})).filter(x=>x.date>=fromDate),
+           Object.entries(d.bludges).map(([id,v])=>({id,...v})).filter(x=>x.date>=fromDate)); };
+      listeners.add(f); setTimeout(f,0); return () => listeners.delete(f);
+    },
+    async addRun(r){ const d=load(); d.runs[rid()]={...r, createdAt:Date.now()}; save(d); },
+    async deleteRun(id){ const d=load(); delete d.runs[id]; save(d); },
+    async editRun(id, fn){ const d=load(); const r=d.runs[id]; if(!r) throw new Error('That run was cancelled.');
+      const patch = fn(JSON.parse(JSON.stringify(r))); if(patch==='DELETE') delete d.runs[id]; else if(patch) Object.assign(r, patch); save(d); },
+    async addBludge(r){ const d=load(); d.bludges[rid()]={...r, createdAt:Date.now()}; save(d); },
+    async deleteBludge(id){ const d=load(); delete d.bludges[id]; save(d); }
+  };
+}
+
+/* ---------- state ---------- */
+let DB = null;
+let me = store.get('uwl_me') || null;
+let spot = SPOTS.find(s => s.id === store.get('uwl_spot')) || null;
+let day = ymd(new Date());
+let RUNS = [], BLUDGES = [];
+let runFlex = store.get('uwl_flex_run') ?? FLEX_DEFAULT;
+let bludgeFlex = store.get('uwl_flex_bludge') ?? FLEX_DEFAULT;
+
+/* ---------- ads ---------- */
+function renderAd(target){
+  const box = $(target); box.innerHTML='';
+  const ads = (window.ADS||[]).filter(a => !a.spots || (spot && a.spots.includes(spot.id)));
+  if(ads.length){
+    const a = ads[Math.floor(Math.random()*ads.length)];
+    const url = safeUrl(a.url);
+    const card = el(url?'a':'div','ad real');
+    if(url){ card.href=url; card.target='_blank'; card.rel='noopener sponsored'; }
+    if(a.img){ const im=el('img'); im.src=a.img; im.alt=''; card.append(im); } else card.append(el('div','ad-ico','🏄'));
+    const t = el('div'); t.append(el('small',null,'Local sponsor'), el('b',null,a.name||''), el('span',null,a.text||''));
+    card.append(t); box.append(card);
+  } else if(window.SHOW_AD_PLACEHOLDER){
+    const card = el('div','ad');
+    card.append(el('div','ad-ico','🏄'));
+    const t = el('div'); t.append(el('small',null,'Sponsor spot'), el('b',null,'Your windsport shop here'), el('span',null,'Local kite, wing & SUP businesses – reach the crew where they plan their sessions.'));
+    card.append(t); box.append(card);
+  }
+}
+
+/* ---------- spot picker ---------- */
+function showPicker(sorted){
+  document.body.classList.add('picking');
+  $('spotBtn').textContent = '📍 Choose a downwinder';
+  const list = $('spotList'); list.innerHTML='';
+  (sorted || SPOTS.map(s=>({s}))).forEach(({s,d}) => {
+    const b = el('button','card spot'); b.type='button';
+    const t = el('div'); t.append(el('b',null,s.name), el('span',null,`Meet ${s.meet} · drive to ${s.launch}`));
+    b.append(t);
+    if(d!=null) b.append(el('span','km', d<1?'here':Math.round(d)+' km'));
+    b.onclick = () => chooseSpot(s);
+    list.append(b);
+  });
+  renderAd('adPicker');
+}
+function chooseSpot(s){
+  spot = s; store.set('uwl_spot', s.id);
+  document.body.classList.remove('picking');
+  updateHeader(); render();
+  if(!me) ensureMe();
+}
+function updateHeader(){
+  if(!spot) return;
+  $('spotBtn').innerHTML=''; $('spotBtn').append(document.createTextNode('📍 '+spot.name), el('u',null,'change'));
+  $('how').textContent = `Meet at ${spot.meet}, leave a car, drive together to ${spot.launch}, kite back – then grab the car you left.`;
+}
+$('spotBtn').onclick = () => showPicker();
+$('locateBtn').onclick = () => {
+  const msg = $('locMsg');
+  if(!navigator.geolocation){ msg.textContent='Location isn’t available on this device – pick from the list.'; return; }
+  msg.textContent='Finding you…';
+  navigator.geolocation.getCurrentPosition(pos => {
+    const {latitude:la, longitude:lo} = pos.coords;
+    const sorted = SPOTS.map(s=>({s, d:km(la,lo,s.lat,s.lng)})).sort((a,b)=>a.d-b.d);
+    if(sorted.length && sorted[0].d <= NEAR_KM){ msg.textContent=''; chooseSpot(sorted[0].s); toast('📍 '+sorted[0].s.name); }
+    else { msg.textContent = sorted.length ? `No runs set up near you yet – nearest is ${Math.round(sorted[0].d)} km away.` : 'No runs set up yet.'; showPicker(sorted); }
+  }, () => { msg.textContent='Couldn’t get your location – pick from the list.'; }, {enableHighAccuracy:false, timeout:10000, maximumAge:600000});
+};
+
+/* ---------- days ---------- */
+function renderDays(){
+  const wrap = $('days'); wrap.innerHTML='';
+  const now = new Date();
+  for(let i=0;i<7;i++){
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate()+i);
+    const key = ymd(d);
+    const b = el('button','day'+(key===day?' on':'')); b.type='button';
+    const top = el('b', null, i===0?'Today':i===1?'Tmrw':DOW[d.getDay()]);
+    if(RUNS.some(r=>r.spot===spot?.id && r.date===key)) top.append(el('i','dot'));
+    b.append(top, el('span', null, d.getDate()+'/'+(d.getMonth()+1)));
+    b.onclick = () => { day = key; render(); };
+    wrap.append(b);
+  }
+}
+
+/* ---------- board ---------- */
+const inRun = (r, id) => (r.members||[]).some(m=>m.id===id) || (r.bludgers||[]).some(m=>m.id===id);
+function render(){
+  if(!spot || !DB) return;
+  renderDays();
+  const myId = DB.uid;
+  const runs = RUNS.filter(r=>r.spot===spot.id && r.date===day).sort((a,b)=>toMin(a.time)-toMin(b.time));
+  const blds = BLUDGES.filter(b=>b.spot===spot.id && b.date===day).sort((a,b)=>toMin(a.time)-toMin(b.time));
+  const myBl = blds.filter(b=>b.ownerId===myId);
+  const otherBl = blds.filter(b=>b.ownerId!==myId);
+
+  /* my bludge requests */
+  const mb = $('myBludge'); mb.innerHTML='';
+  if(myBl.length){
+    mb.append(el('h2', null, 'You’re bludging a lift'));
+    myBl.forEach(b => {
+      const c = el('div','card mine');
+      const top = el('div','top');
+      const tm = el('div','time sm','~'+nice(b.time)); tm.append(el('span','flex-tag', flexLabel(flexOf(b))));
+      const x = el('button','btn ghost small','Cancel'); x.type='button';
+      x.onclick = async () => { await DB.deleteBludge(b.id); toast('Removed'); };
+      top.append(tm, x); c.append(top);
+      const ms = runs.filter(r => fits(r,b) && !inRun(r,myId));
+      if(ms.length) ms.forEach(r => {
+        const m = el('div','match');
+        m.append(el('p',null,`✅ ${(r.members||[]).map(x=>x.name).join(' & ')} ${r.members.length>1?'are':'is'} doing the run at ${nice(r.time)}.`));
+        const go = el('button','btn primary small','Ask to tag along'); go.type='button';
+        go.onclick = () => tagAlong(r); m.append(go); c.append(m);
+      });
+      else c.append(el('div','note','No run within '+flexLabel(flexOf(b))+' yet – the crew can see you’re keen.'));
+      mb.append(c);
+    });
+  }
+
+  /* runs */
+  const rw = $('runs'); rw.innerHTML='';
+  if(!runs.length){
+    const e = el('div','card empty'); e.append(el('span','big','🌬️'), document.createTextNode('No runs posted for this day yet – be the first.'));
+    rw.append(e);
+  }
+  runs.forEach(r => {
+    const members = r.members||[], bludgers = r.bludgers||[];
+    const mine = members.some(m=>m.id===myId), myBludge = bludgers.some(m=>m.id===myId);
+    const c = el('div','card'+(mine||myBludge?' mine':''));
+    const top = el('div','top');
+    const tm = el('div','time', nice(r.time)); tm.append(el('span','flex-tag', flexLabel(flexOf(r))));
+    const ok = members.length >= 2;
+    top.append(tm, el('span','state '+(ok?'go':'wait'), ok ? `🤙 ${members.length} cars – good to go` : 'Needs 1 more car'));
+    c.append(top);
+
+    const ppl = el('div','people');
+    members.forEach(m => ppl.append(el('span','p'+(m.id===myId?' me':''), '🚗 '+(m.id===myId?'You':m.name))));
+    bludgers.forEach(m => ppl.append(el('span','p bludger'+(m.id===myId?' me':''), '🎒 '+(m.id===myId?'You':m.name))));
+    c.append(ppl);
+    if(r.note) c.append(el('div','note','📝 '+r.note));
+
+    if(mine || myBludge){
+      const others = [...members, ...bludgers].filter(m=>m.id!==myId);
+      others.forEach(o => {
+        const line = el('div','person-line'); line.append(el('span',null,(bludgers.includes(o)?'🎒 ':'🚗 ')+o.name));
+        line.append(contactBtns(o.phone, `Hi ${o.name}, ${me?me.name:''} here – see you at ${spot.meet} at ${nice(r.time)} for the downwinder 🪁`));
+        c.append(line);
+      });
+      if(mine){
+        const near = otherBl.filter(b => fits(b, r));
+        if(near.length) c.append(el('div','nudge', `🎒 Keen to bludge a lift around then: ${near.map(b=>b.name+' (~'+nice(b.time)+')').join(', ')}`));
+      }
+      const row = el('div','row');
+      const leave = el('button','btn ghost small', members.length===1 && mine && !bludgers.length ? 'Cancel run' : 'Leave run'); leave.type='button';
+      leave.onclick = () => leaveRun(r);
+      row.append(leave); c.append(row);
+    } else {
+      const row = el('div','row');
+      if(members.length < MAX_IN_RUN){
+        const j = el('button','btn primary grow','🚗 Join with my car'); j.type='button';
+        j.onclick = () => joinRun(r); row.append(j);
+      }
+      c.append(row);
+    }
+    rw.append(c);
+  });
+
+  renderAd('adBoard');
+
+  /* other bludgers */
+  const bh = $('bludgeHead'), bw = $('bludgers'); bh.innerHTML=''; bw.innerHTML='';
+  const waiting = otherBl.filter(b => !runs.some(r => inRun(r, b.ownerId)));
+  if(waiting.length){
+    bh.append(el('h2', null, 'Keen to bludge a lift'));
+    waiting.forEach(b => {
+      const c = el('div','card');
+      const top = el('div','top');
+      const tm = el('div','time sm','~'+nice(b.time)); tm.append(el('span','flex-tag', flexLabel(flexOf(b))));
+      top.append(tm, el('div',null,'🎒 '+b.name)); c.append(top);
+      const myRun = runs.find(r => (r.members||[]).some(m=>m.id===myId) && fits(r,b));
+      if(myRun){ const cb = contactBtns(b.phone, `Hi ${b.name}, ${me?me.name:''} here – we're doing the run at ${nice(myRun.time)}, tag along in Upwind Lifts!`); cb.style.marginTop='10px'; c.append(cb); }
+      bw.append(c);
+    });
+  }
+}
+
+/* ---------- actions ---------- */
+const meEntry = () => ({id: DB.uid, name: me.name, phone: me.phone});
+async function tidyMine(date){
+  // remove my bludge posts and any run I'm alone in for that day
+  for(const b of BLUDGES.filter(x=>x.date===date && x.spot===spot.id && x.ownerId===DB.uid)) await DB.deleteBludge(b.id);
+}
+async function joinRun(r){
+  if(!ensureMe(()=>joinRun(r))) return;
+  try{
+    // if I'm alone in my own run that day, fold it into this one
+    for(const own of RUNS.filter(x=>x.spot===spot.id && x.date===r.date && x.id!==r.id && (x.members||[]).length===1 && x.members[0].id===DB.uid && !(x.bludgers||[]).length))
+      await DB.deleteRun(own.id);
+    await DB.editRun(r.id, d => {
+      const m = d.members||[];
+      if(m.some(x=>x.id===DB.uid)) return null;
+      if(m.length >= MAX_IN_RUN) throw new Error('That run is full.');
+      return { members: [...m, meEntry()] };
+    });
+    await tidyMine(r.date);
+    toast(`You’re in – ${nice(r.time)} at ${spot.meet} 🤙`);
+  }catch(e){ toast(e.message || 'Couldn’t join'); }
+}
+async function tagAlong(r){
+  if(!ensureMe(()=>tagAlong(r))) return;
+  try{
+    await DB.editRun(r.id, d => {
+      const b = d.bludgers||[]; if(b.some(x=>x.id===DB.uid)) return null;
+      return { bludgers: [...b, meEntry()] };
+    });
+    await tidyMine(r.date);
+    toast('You’re tagging along – message the crew to confirm a seat');
+  }catch(e){ toast(e.message || 'Couldn’t tag along'); }
+}
+async function leaveRun(r){
+  try{
+    await DB.editRun(r.id, d => {
+      const members = (d.members||[]).filter(x=>x.id!==DB.uid);
+      const bludgers = (d.bludgers||[]).filter(x=>x.id!==DB.uid);
+      if(!members.length) {
+        if(d.ownerId===DB.uid) return 'DELETE';
+        return { bludgers };
+      }
+      const patch = { members, bludgers };
+      if(d.ownerId===DB.uid) patch.ownerId = members[0].id;  // hand the run over
+      return patch;
+    });
+    toast('Done – let the others know');
+  }catch(e){ toast(e.message || 'Couldn’t update'); }
+}
+
+/* ---------- profile ---------- */
+function updateMeBtn(){ $('meBtn').textContent = me ? '👤 '+me.name : '👤 Set name'; }
+function openModal(id){ $(id).classList.add('open'); }
+function closeModals(){ document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open')); }
+document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if(e.target===m || e.target.hasAttribute('data-close')) closeModals(); }));
+let afterMe = null;
+function ensureMe(then){
+  if(me && me.name && me.phone) return true;
+  afterMe = then || null;
+  $('meName').value = me?.name||''; $('mePhone').value = me?.phone||''; $('meErr').textContent='';
+  openModal('meModal'); return false;
+}
+$('meBtn').onclick = () => { afterMe=null; $('meName').value=me?.name||''; $('mePhone').value=me?.phone||''; $('meErr').textContent=''; openModal('meModal'); };
+$('meSave').onclick = () => {
+  const name = $('meName').value.trim(), phone = $('mePhone').value.trim();
+  if(!name || phone.replace(/\D/g,'').length < 8){ $('meErr').textContent='Please add your name and a mobile number.'; return; }
+  me = {name, phone}; store.set('uwl_me', me); updateMeBtn(); closeModals(); render();
+  if(afterMe){ const f=afterMe; afterMe=null; f(); }
+};
+
+/* ---------- flexibility chips ---------- */
+function buildFlex(pre, get, set, after){
+  const box = $(pre+'Flex'); box.innerHTML='';
+  FLEX_OPTS.forEach(m => {
+    const b = el('button','chip'+(m===get()?' on':''), m===60?'1 hr':m+' min'); b.type='button';
+    b.onclick = () => { set(m); buildFlex(pre, get, set, after); after && after(); };
+    box.append(b);
+  });
+  const v = get();
+  $(pre+'FlexHint').textContent = v===1 ? 'Dead on time – only matches the same minute.' : `Matches people up to ${v===60?'an hour':v+' min'} either side.`;
+}
+const dayLabel = () => { const [y,m,d]=day.split('-').map(Number); const dt=new Date(y,m-1,d); return day===ymd(new Date()) ? 'Today' : DOW[dt.getDay()]+' '+d+'/'+m; };
+
+/* ---------- I'm doing the run ---------- */
+function runMatches(){
+  const t = $('runTime').value; const box = $('runMatches'); box.innerHTML='';
+  if(!t) return;
+  const ms = RUNS.filter(r => r.spot===spot.id && r.date===day && !inRun(r,DB.uid) && fits(r,{time:t, flex:runFlex}) && (r.members||[]).length<MAX_IN_RUN)
+                 .sort((a,b)=>Math.abs(toMin(a.time)-toMin(t))-Math.abs(toMin(b.time)-toMin(t)));
+  ms.forEach(r => {
+    const m = el('div','match');
+    const names = (r.members||[]).map(x=>x.name).join(' & ');
+    m.append(el('p', null, `✅ ${names} ${r.members.length>1?'are':'is'} doing the run at ${nice(r.time)}${r.members.length<2?' and needs another car':''}.`));
+    const b = el('button','btn primary small','🚗 Join with my car'); b.type='button';
+    b.onclick = async () => { closeModals(); await joinRun(r); };
+    m.append(b); box.append(m);
+  });
+  $('runSave').textContent = ms.length ? 'None suit – post my own run' : 'Post my run';
+}
+function openRun(){
+  if(!ensureMe(openRun)) return;
+  $('runSub').textContent = `${dayLabel()} · meet at ${spot.meet}`;
+  $('runTime').value = day===ymd(new Date()) ? nextSlot() : '14:00';
+  $('runNote').value=''; $('runErr').textContent='';
+  buildFlex('run', ()=>runFlex, v=>{ runFlex=v; store.set('uwl_flex_run', v); }, runMatches);
+  runMatches(); openModal('runModal');
+}
+$('runBtn').onclick = openRun;
+$('runTime').addEventListener('input', runMatches);
+$('runSave').onclick = async () => {
+  const time = $('runTime').value;
+  if(!time){ $('runErr').textContent='Pick a time.'; return; }
+  const btn=$('runSave'); btn.disabled=true;
+  try{
+    await DB.addRun({spot:spot.id, date:day, time, flex:runFlex, note:$('runNote').value.trim().slice(0,80),
+      ownerId:DB.uid, members:[meEntry()], bludgers:[]});
+    closeModals(); toast('Run posted – you’ll see when someone joins 🪁');
+  }catch(e){ $('runErr').textContent='Couldn’t post – check your connection.'; }
+  btn.disabled=false;
+};
+
+/* ---------- bludge ---------- */
+function bludgeMatches(){
+  const t = $('bludgeTime').value; const box = $('bludgeMatches'); box.innerHTML='';
+  if(!t) return;
+  RUNS.filter(r => r.spot===spot.id && r.date===day && !inRun(r,DB.uid) && fits(r,{time:t, flex:bludgeFlex}))
+      .forEach(r => {
+        const m = el('div','match');
+        m.append(el('p', null, `✅ ${(r.members||[]).map(x=>x.name).join(' & ')} – run at ${nice(r.time)}.`));
+        const b = el('button','btn primary small','Ask to tag along'); b.type='button';
+        b.onclick = async () => { closeModals(); await tagAlong(r); };
+        m.append(b); box.append(m);
+      });
+}
+function openBludge(){
+  if(!ensureMe(openBludge)) return;
+  $('bludgeSub').textContent = `${dayLabel()} · from ${spot.meet}`;
+  $('bludgeTime').value = day===ymd(new Date()) ? nextSlot() : '14:00';
+  $('bludgeErr').textContent='';
+  buildFlex('bludge', ()=>bludgeFlex, v=>{ bludgeFlex=v; store.set('uwl_flex_bludge', v); }, bludgeMatches);
+  bludgeMatches(); openModal('bludgeModal');
+}
+$('bludgeBtn').onclick = openBludge;
+$('bludgeTime').addEventListener('input', bludgeMatches);
+$('bludgeSave').onclick = async () => {
+  const time = $('bludgeTime').value;
+  if(!time){ $('bludgeErr').textContent='Pick a time.'; return; }
+  try{
+    await DB.addBludge({spot:spot.id, date:day, time, flex:bludgeFlex, name:me.name, phone:me.phone, ownerId:DB.uid});
+    closeModals(); toast('Posted – the crew can see you’re keen');
+  }catch(e){ $('bludgeErr').textContent='Couldn’t post – check your connection.'; }
+};
+
+/* ---------- start ---------- */
+updateMeBtn();
+if(spot) updateHeader(); else showPicker();
+(async () => {
+  const cfg = window.FIREBASE_CONFIG || {};
+  try{
+    if(cfg.apiKey) DB = await makeFirebaseDB(cfg);
+    else { DB = makeDemoDB(); $('demoBanner').hidden = false; }
+  }catch(e){
+    $('runs').innerHTML=''; $('runs').append(el('div','card empty','Couldn’t connect. Check your signal and reload.'));
+    console.error(e); return;
+  }
+  let unsub = null, subDay = null;
+  const sub = () => {
+    const today = ymd(new Date());
+    if(subDay===today) return;
+    if(unsub) unsub();
+    subDay = today; if(day < today) day = today;
+    unsub = DB.subscribe(today, (A,B,err) => {
+      if(err){ $('status').textContent='Connection problem – retrying…'; return; }
+      RUNS=A; BLUDGES=B; $('status').textContent='Live · updates automatically';
+      render();
+    });
+  };
+  sub(); setInterval(sub, 60*1000);
+  if(!me && spot) ensureMe();
+})();
+</script>
+</body>
+</html>
