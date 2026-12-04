@@ -384,6 +384,12 @@
 <script>
 /* 1) Firebase web config – paste from Firebase (Project settings → Your apps → Config). Empty = demo mode. */
 window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBivvPs0wamD_eL_BjE-GykH9EvbkQzzss",
+  authDomain: "upwind-lifts.firebaseapp.com",
+  projectId: "upwind-lifts",
+  storageBucket: "upwind-lifts.firebasestorage.app",
+  messagingSenderId: "68673296543",
+  appId: "1:68673296543:web:48f66dedeca5883f456aaa"
 };
 
 /* 2) Built-in downwinders (the crew can add more in the app).
@@ -1243,12 +1249,7 @@ updateHeader();
 spot = BUILTIN_SPOTS.find(s => s.id === spotId) || null;
 if(spot){ updateHeader(); loadWind(spot).then(()=>render()); } else if(!spotId) showPicker();
 (async () => {
-  const cfg = window.FIREBASE_CONFIG || {apiKey: "AIzaSyBivvPs0wamD_eL_BjE-GykH9EvbkQzzss",
-  authDomain: "upwind-lifts.firebaseapp.com",
-  projectId: "upwind-lifts",
-  storageBucket: "upwind-lifts.firebasestorage.app",
-  messagingSenderId: "68673296543",
-  appId: "1:68673296543:web:48f66dedeca5883f456aaa"};
+  const cfg = window.FIREBASE_CONFIG || {};
   try{
     if(cfg.apiKey) DB = await makeFirebaseDB(cfg);
     else { DB = makeDemoDB(); $('demoBanner').hidden = false; }
