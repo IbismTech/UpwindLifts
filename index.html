@@ -11,57 +11,90 @@
   :root{
     --sea:#0e6e8c; --sea-dark:#0a5268; --sea-soft:#e2f3f7; --sky:#4fb3d9;
     --sand:#f5efe4; --sand-dark:#e5dac6; --ink:#17262c; --muted:#5d6e74;
-    --kite:#ff6a3d; --kite-soft:#fff0ea; --ok:#2b8a57; --ok-soft:#e5f5ec;
+    --hot:#ff6a3d; --hot-soft:#fff0ea; --ok:#2b8a57; --ok-soft:#e5f5ec;
     --r:14px;
   }
   *{box-sizing:border-box}
   html,body{margin:0}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     background:var(--sand);color:var(--ink);font-size:16px;line-height:1.4;
-    padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+    padding-bottom:calc(150px + env(safe-area-inset-bottom))}
   body.picking{padding-bottom:20px}
+  svg.ic{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  img.ic{width:1.3em;height:1.3em;vertical-align:-.3em;object-fit:contain;border-radius:4px}
   header{background:linear-gradient(170deg,var(--sky) 0%,var(--sea) 70%);color:#fff;
     padding:calc(14px + env(safe-area-inset-top)) 18px 0}
   .hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-  header h1{margin:0;font-size:1.3rem;letter-spacing:.2px}
+  header h1{margin:0;font-size:1.3rem;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
+  header h1 .logo{width:34px;height:28px;stroke-width:2.2}
+  header h1 img.logo{object-fit:contain}
   .spot-btn{margin:4px 0 0;background:none;border:none;color:#fff;font:inherit;font-size:.92rem;padding:2px 0;cursor:pointer;text-align:left;opacity:.95}
-  .spot-btn u{text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.7);margin-left:4px;font-size:.8rem;opacity:.9}
-  .me-btn{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;
-    border-radius:20px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer;white-space:nowrap;max-width:45%;overflow:hidden;text-overflow:ellipsis}
+  .spot-btn u{text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.7);margin-left:6px;font-size:.8rem;opacity:.9}
+  .hbtns{display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:48%}
+  .pill{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;
+    border-radius:20px;padding:5px 11px;font:inherit;font-size:.84rem;cursor:pointer;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
   .wave{display:block;width:100%;height:28px;margin-top:10px}
   .demo{background:#fff4d6;color:#7a5a00;font-size:.82rem;text-align:center;padding:6px 12px}
   main{max-width:620px;margin:0 auto;padding:4px 14px}
   .how{font-size:.85rem;color:var(--muted);margin:8px 2px 0}
+  /* sport chooser */
+  .sport-card{background:#fff;border-radius:var(--r);padding:16px;margin:12px 0;border:2px solid var(--sea);box-shadow:0 4px 18px rgba(14,110,140,.12)}
+  .sport-card h3{margin:0 0 4px;color:var(--sea-dark)}
+  .sport-card p{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+  .sports{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .sport{border:1.5px solid var(--sand-dark);background:#fbfaf7;border-radius:12px;padding:14px 6px;font:inherit;font-weight:700;color:var(--sea-dark);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .sport .ic{width:30px;height:30px}
+  .sport.on{background:var(--sea);border-color:var(--sea);color:#fff}
+  /* days + wind */
   .days{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
   .days::-webkit-scrollbar{display:none}
   .day{flex:0 0 auto;border:1.5px solid var(--sand-dark);background:#fff;border-radius:12px;
-    padding:7px 12px;text-align:center;cursor:pointer;font:inherit;color:var(--ink);min-width:62px}
+    padding:7px 10px;text-align:center;cursor:pointer;font:inherit;color:var(--ink);min-width:64px}
   .day b{display:block;font-size:.95rem}
-  .day span{font-size:.75rem;color:var(--muted)}
+  .day span{display:block;font-size:.72rem;color:var(--muted)}
+  .day .wk{font-weight:700;color:var(--sea-dark)}
   .day.on{background:var(--sea);border-color:var(--sea);color:#fff}
-  .day.on span{color:#d8f0f7}
-  .day .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--kite);margin-left:4px;vertical-align:middle}
+  .day.on span,.day.on .wk{color:#d8f0f7}
+  .day .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--hot);margin-left:4px;vertical-align:middle}
+  .wind{background:#fff;border-radius:var(--r);padding:12px 12px 8px;margin:8px 0 4px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+  .wind-now{display:flex;align-items:center;gap:10px;font-size:.95rem;margin-bottom:8px}
+  .wind-now b{font-size:1.25rem;color:var(--sea-dark)}
+  .wind-now small{color:var(--muted);font-size:.78rem}
+  .arrow{display:inline-block;font-weight:900;line-height:1;transform-origin:50% 50%}
+  .strip{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+  .strip::-webkit-scrollbar{display:none}
+  .hr{flex:0 0 auto;min-width:44px;text-align:center;border-radius:9px;padding:5px 2px;background:#f1f4f5;font-size:.8rem}
+  .hr .h{color:var(--muted);font-size:.7rem}
+  .hr .s{font-weight:800;font-size:.95rem}
+  .hr .g{font-size:.68rem;color:var(--muted)}
+  .w0{background:#f1f4f5}.w1{background:#dff1f6}.w2{background:#c6ecd6}.w3{background:#ffe2b8}.w4{background:#ffc9c0}
+  .wind-src{font-size:.68rem;color:var(--muted);margin-top:4px}
+  .wind-src a{color:var(--muted)}
+  /* lists */
+  .listhead{display:flex;justify-content:space-between;align-items:baseline;margin:18px 2px 8px}
   h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:18px 2px 8px}
+  .listhead h2{margin:0}
   .card{background:#fff;border-radius:var(--r);padding:14px;margin:0 0 10px;
     box-shadow:0 1px 2px rgba(0,0,0,.05),0 2px 10px rgba(14,110,140,.06)}
-  .card.mine{border:2px solid var(--kite)}
+  .card.mine{border:2px solid var(--hot)}
   .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
   .time{font-size:1.5rem;font-weight:800;color:var(--sea-dark);letter-spacing:-.5px}
   .time.sm{font-size:1.15rem}
   .flex-tag{font-size:.78rem;font-weight:600;color:var(--muted);background:var(--sand);border-radius:8px;padding:2px 7px;margin-left:6px;vertical-align:middle;letter-spacing:0}
   .state{font-size:.82rem;font-weight:700;border-radius:20px;padding:4px 10px;white-space:nowrap}
   .state.go{background:var(--ok-soft);color:var(--ok)}
-  .state.wait{background:var(--kite-soft);color:#a8431c}
+  .state.wait{background:var(--hot-soft);color:#a8431c}
+  .runwind{font-size:.85rem;color:var(--sea-dark);margin-top:6px;font-weight:600}
   .people{display:flex;gap:5px;margin:10px 0 2px;flex-wrap:wrap}
-  .p{font-size:.82rem;border-radius:8px;padding:4px 9px;font-weight:600;background:var(--sea-soft);color:var(--sea-dark)}
+  .p{font-size:.82rem;border-radius:8px;padding:4px 9px;font-weight:600;background:var(--sea-soft);color:var(--sea-dark);display:inline-flex;align-items:center;gap:4px}
   .p.me{background:var(--sea);color:#fff}
   .p.bludger{background:#f3ede2;color:#7d6a4a}
   .note{font-size:.88rem;color:var(--muted);margin-top:6px}
-  .nudge{font-size:.85rem;background:var(--kite-soft);color:#9a3a17;border-radius:10px;padding:8px 10px;margin-top:10px}
+  .nudge{font-size:.85rem;background:var(--hot-soft);color:#9a3a17;border-radius:10px;padding:8px 10px;margin-top:10px}
   .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
   .btn{border:none;border-radius:11px;padding:11px 14px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;
     display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
-  .btn.primary{background:var(--kite);color:#fff}
+  .btn.primary{background:var(--hot);color:#fff}
   .btn.sea{background:var(--sea);color:#fff}
   .btn.ghost{background:#fff;border:1.5px solid var(--sand-dark);color:var(--sea-dark)}
   .btn.small{padding:7px 11px;min-height:36px;font-size:.88rem}
@@ -74,11 +107,22 @@
   .person-line{font-size:.9rem;margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
   .match{margin-top:10px;background:var(--ok-soft);border-radius:10px;padding:10px}
   .match p{margin:0 0 8px;font-size:.92rem}
+  /* chat */
+  .chat{margin-top:12px;border-top:1px solid var(--sand);padding-top:10px}
+  .chat-toggle{background:none;border:none;font:inherit;font-size:.88rem;font-weight:700;color:var(--sea-dark);cursor:pointer;padding:2px 0}
+  .msgs{margin:8px 0;display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}
+  .msg{font-size:.88rem;background:#f4f6f7;border-radius:10px;padding:6px 10px;align-self:flex-start;max-width:88%}
+  .msg.me{background:var(--sea-soft);align-self:flex-end}
+  .msg b{font-size:.78rem;color:var(--sea-dark);margin-right:6px}
+  .msg time{font-size:.7rem;color:var(--muted);margin-left:6px}
+  .chat-in{display:flex;gap:6px}
+  .chat-in input{min-height:40px;padding:8px 10px}
   /* ads */
   .ad{display:flex;gap:12px;align-items:center;background:#fff;border:1.5px dashed var(--sand-dark);border-radius:var(--r);padding:12px 14px;margin:16px 0 10px;text-decoration:none;color:var(--ink)}
   .ad.real{border-style:solid}
   .ad img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:0 0 auto}
-  .ad .ad-ico{width:52px;height:52px;border-radius:10px;background:var(--sea-soft);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex:0 0 auto}
+  .ad .ad-ico{width:52px;height:52px;border-radius:10px;background:var(--sea-soft);display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:var(--sea)}
+  .ad .ad-ico .ic{width:28px;height:28px}
   .ad b{display:block;font-size:.95rem}
   .ad span{font-size:.85rem;color:var(--muted)}
   .ad small{display:block;font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:2px}
@@ -95,19 +139,31 @@
   .spot b{display:block}
   .spot span{font-size:.85rem;color:var(--muted)}
   .spot .km{font-size:.8rem;color:var(--sea-dark);font-weight:700;white-space:nowrap}
+  .spot-wrap{position:relative}
+  .spot-del{position:absolute;right:10px;bottom:8px;font-size:.75rem}
   .locate{width:100%;font-size:1.05rem;padding:15px;margin:14px 0 6px}
   .loc-msg{font-size:.88rem;color:var(--muted);text-align:center;min-height:1.2em;margin-bottom:6px}
+  .addspot{width:100%;margin:4px 0 8px}
   /* sheets */
   .modal{position:fixed;inset:0;background:rgba(12,35,44,.45);display:none;align-items:flex-end;justify-content:center;z-index:10}
   .modal.open{display:flex}
   .sheet{background:#fff;width:100%;max-width:620px;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
   .sheet h3{margin:0 0 4px;color:var(--sea-dark);font-size:1.15rem}
+  .sheet h4{margin:18px 0 4px;color:var(--sea-dark);font-size:1rem}
   .sheet .sub{margin:0 0 10px;color:var(--muted);font-size:.9rem}
+  .sheet ol{margin:6px 0;padding-left:20px;font-size:.9rem;color:var(--ink)}
+  .sheet ol li{margin:4px 0}
+  .sheet a{color:var(--sea-dark);font-weight:600}
   label{display:block;font-size:.84rem;color:var(--muted);font-weight:600;margin:12px 0 4px}
   input{width:100%;font:inherit;color:var(--ink);background:#fbfaf7;border:1.5px solid var(--sand-dark);
     border-radius:10px;padding:11px 12px;min-height:46px;-webkit-appearance:none;appearance:none}
   input:focus{outline:none;border-color:var(--sea);box-shadow:0 0 0 3px var(--sea-soft);background:#fff}
   .sheet .btn{width:100%;margin-top:14px}
+  .sheet .btn.inline{width:auto;margin-top:0}
+  .topic{display:flex;gap:6px;align-items:center;margin:6px 0}
+  .topic code{flex:1;background:var(--sand);border-radius:8px;padding:8px 10px;font-size:.85rem;word-break:break-all}
+  .switch{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:.92rem;font-weight:600}
+  .switch input{width:22px;height:22px;min-height:0;padding:0;-webkit-appearance:checkbox;appearance:auto;accent-color:var(--sea)}
   .chips{display:flex;flex-wrap:wrap;gap:6px}
   .chip{border:1.5px solid var(--sand-dark);background:#fff;border-radius:20px;padding:8px 12px;font:inherit;font-size:.9rem;color:var(--ink);cursor:pointer;min-height:40px}
   .chip.on{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:700}
@@ -117,17 +173,42 @@
     padding:10px 16px;border-radius:20px;font-size:.9rem;opacity:0;transition:opacity .25s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}
   .toast.show{opacity:1}
   .status{font-size:.78rem;color:var(--muted);text-align:center;margin:14px 0 4px}
+  .filter{font-size:.82rem}
+  .av{width:22px;height:22px;border-radius:50%;object-fit:cover;flex:0 0 auto;margin:-2px 2px -2px -4px;border:1.5px solid #fff}
+  .av.lg{width:34px;height:34px;margin:0 8px 0 0}
+  .person-line .who{display:flex;align-items:center}
+  .photo-row{display:flex;align-items:center;gap:12px}
+  .photo-prev{width:64px;height:64px;border-radius:50%;background:var(--sea-soft);object-fit:cover;display:flex;align-items:center;justify-content:center;color:var(--sea);font-size:1.6rem;overflow:hidden;flex:0 0 auto}
+  .photo-prev img{width:100%;height:100%;object-fit:cover}
+  .card.shuttle{background:linear-gradient(180deg,#fffaf1,#fff)}
+  .shuttle-tag{font-size:.82rem;font-weight:700;color:#8a5a12;margin-top:4px}
+  .p.rider{background:#fdf0d9;color:#8a5a12}
+  .bar .links{display:flex;justify-content:center;gap:4px 14px;flex-wrap:wrap}
+  .stepper{display:flex;align-items:center;gap:12px}
+  .stepper button{width:46px;height:46px;border-radius:12px;border:1.5px solid var(--sand-dark);background:#fff;font-size:1.4rem;color:var(--sea-dark);cursor:pointer}
+  .stepper output{font-size:1.4rem;font-weight:800;min-width:30px;text-align:center}
 </style>
 </head>
 <body>
 
+<!-- placeholder line icons (swap for your own pictures in IMAGES below) -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-kite" viewBox="0 0 32 32"><path d="M3 15 C 8 5, 24 5, 29 15"/><path d="M3 15 C 9 10, 23 10, 29 15"/><path d="M6 14 L16 28 L26 14"/></symbol>
+  <symbol id="i-foil" viewBox="0 0 32 32"><path d="M4 12 C 10 6, 22 6, 28 12 C 22 10, 10 10, 4 12 Z"/><path d="M16 9 L16 22"/><path d="M8 24 C 12 21, 20 21, 24 24"/><path d="M5 28 h22"/></symbol>
+  <symbol id="i-paddle" viewBox="0 0 32 32"><path d="M8 4 L22 22"/><path d="M20 20 C 22 18, 27 21, 28 25 C 26 28, 23 28, 21 26 C 19 25, 18 22, 20 20 Z"/><path d="M4 28 C 10 25, 16 30, 22 28"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 32 32"><path d="M3 20 C 8 12, 14 12, 16 18 C 17 22, 22 23, 25 19 C 21 20, 20 15, 24 13 C 27 12, 29 14, 29 14"/><path d="M3 26 C 9 23, 14 28, 20 26 C 24 24.5, 27 26, 29 26"/></symbol>
+</svg>
+
 <header>
   <div class="hrow">
     <div>
-      <h1>🪁 Upwind Lifts</h1>
+      <h1><span id="logo"></span>Upwind Lifts</h1>
       <button class="spot-btn" id="spotBtn" type="button"></button>
     </div>
-    <button class="me-btn" id="meBtn" type="button">👤 Set name</button>
+    <div class="hbtns">
+      <button class="pill" id="meBtn" type="button">Set name</button>
+      <button class="pill" id="sportBtn" type="button" hidden></button>
+    </div>
   </div>
   <svg class="wave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 14 C 50 2, 100 2, 150 12 S 250 26, 300 12 S 370 4, 400 10 L400 28 L0 28 Z" fill="#9fd8ea" opacity=".5"/>
@@ -143,17 +224,20 @@
     <div class="loc-msg" id="locMsg"></div>
     <h2>Or pick a run</h2>
     <div id="spotList"></div>
+    <button class="btn ghost addspot" id="addSpotBtn" type="button">＋ Add a downwinder</button>
     <div id="adPicker"></div>
   </section>
 
   <!-- BOARD -->
   <section id="board">
+    <div id="sportAsk"></div>
     <p class="how" id="how"></p>
     <div class="days" id="days"></div>
+    <div class="wind" id="wind" hidden></div>
 
     <div id="myBludge"></div>
 
-    <h2>Runs</h2>
+    <div class="listhead"><h2>Runs</h2><button class="linkish filter" id="filterBtn" type="button" hidden></button></div>
     <div id="runs"><div class="empty">Loading…</div></div>
 
     <div id="adBoard"></div>
@@ -167,20 +251,47 @@
 
 <div class="bar">
   <div class="bar-in">
-    <button class="btn primary" id="runBtn" type="button">🪁 I'm doing the run – find a car buddy</button>
-    <button class="linkish" id="bludgeBtn" type="button">No car & in a massive hurry? Bludge a lift</button>
+    <button class="btn primary" id="runBtn" type="button">I'm doing the run – find a car buddy</button>
+    <div class="links">
+      <button class="linkish" id="bludgeBtn" type="button">No car & in a massive hurry? Bludge a lift</button>
+      <button class="linkish" id="shuttleBtn" type="button">Can’t ride today but can run people down?</button>
+    </div>
   </div>
 </div>
 
-<!-- Profile -->
+<!-- Profile + alerts -->
 <div class="modal" id="meModal">
   <div class="sheet">
-    <h3>Who are you?</h3>
-    <p class="sub">Saved on this phone so you only enter it once. Your mobile is shown to people on the same run.</p>
+    <h3>You</h3>
+    <p class="sub">Saved on this phone. Your mobile is only shown to people on the same run.</p>
     <label for="meName">Name</label>
     <input id="meName" autocomplete="given-name" placeholder="e.g. Hebo">
     <label for="mePhone">Mobile</label>
     <input id="mePhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="04xx xxx xxx">
+    <label>What do you ride?</label>
+    <div class="sports" id="meSports"></div>
+    <label>Photo – your face or your car (so the crew can spot you)</label>
+    <div class="photo-row">
+      <div class="photo-prev" id="photoPrev">🙂</div>
+      <div>
+        <label class="btn ghost small inline" for="photoIn" style="margin:0">Choose photo</label>
+        <input id="photoIn" type="file" accept="image/*" hidden>
+        <button class="linkish" id="photoDel" type="button">remove</button>
+      </div>
+    </div>
+
+    <h4>🔔 Alerts on your phone</h4>
+    <p class="sub">Get a notification when someone joins your run, messages the run, or posts a run near your time.</p>
+    <ol>
+      <li>Install the free <b>ntfy</b> app: <a href="https://apps.apple.com/us/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone</a> · <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android</a></li>
+      <li>In ntfy tap <b>+</b>, paste this topic and tap <b>Subscribe</b>:
+        <div class="topic"><code id="topicCode"></code><button class="btn ghost small inline" id="copyTopic" type="button">Copy</button></div>
+      </li>
+      <li>Switch alerts on and send yourself a test.</li>
+    </ol>
+    <label class="switch"><input type="checkbox" id="alertsOn"> Alerts on</label>
+    <button class="btn ghost" id="testAlert" type="button">Send me a test alert</button>
+
     <div class="err" id="meErr"></div>
     <button class="btn primary" id="meSave" type="button">Save</button>
   </div>
@@ -189,10 +300,11 @@
 <!-- Run -->
 <div class="modal" id="runModal">
   <div class="sheet">
-    <h3>🪁 I'm doing the run</h3>
+    <h3>I'm doing the run</h3>
     <p class="sub" id="runSub"></p>
     <label for="runTime">Meeting at the carpark at</label>
     <input id="runTime" type="time" step="300">
+    <div class="hint" id="runWind"></div>
     <label>How flexible are you on time?</label>
     <div class="chips" id="runFlex"></div>
     <div class="hint" id="runFlexHint"></div>
@@ -222,34 +334,73 @@
   </div>
 </div>
 
+<!-- Shuttle -->
+<div class="modal" id="shuttleModal">
+  <div class="sheet">
+    <h3>🚐 Can’t ride, but I’ll run you down</h3>
+    <p class="sub" id="shuttleSub"></p>
+    <label for="shuttleTime">Leaving the carpark at</label>
+    <input id="shuttleTime" type="time" step="300">
+    <label>Seats (with room for gear)</label>
+    <div class="stepper">
+      <button type="button" id="seatMinus" aria-label="Fewer seats">−</button>
+      <output id="seatOut">3</output>
+      <button type="button" id="seatPlus" aria-label="More seats">+</button>
+    </div>
+    <label for="shuttleNote">Note (optional)</label>
+    <input id="shuttleNote" maxlength="80" placeholder="e.g. heading home from work, can wait 10 min">
+    <div class="err" id="shuttleErr"></div>
+    <button class="btn primary" id="shuttleSave" type="button">Offer the lift</button>
+    <button class="btn ghost" data-close type="button">Cancel</button>
+  </div>
+</div>
+
+<!-- Add spot -->
+<div class="modal" id="spotModal">
+  <div class="sheet">
+    <h3>＋ Add a downwinder</h3>
+    <p class="sub">Shows up for everyone. Keep it to runs the crew actually do.</p>
+    <label for="spLaunch">Start – where you drive to and rig</label>
+    <input id="spLaunch" maxlength="40" placeholder="e.g. Swanbourne Beach">
+    <label for="spMeet">Finish – the carpark where everyone meets</label>
+    <input id="spMeet" maxlength="40" placeholder="e.g. Trigg 3rd carpark">
+    <label for="spRegion">Area</label>
+    <input id="spRegion" maxlength="30" placeholder="e.g. Perth">
+    <label for="spCoords">Location of the finish carpark</label>
+    <input id="spCoords" placeholder="-31.8772, 115.7517">
+    <div class="hint">Stand at the carpark and tap the button, or long-press the spot in Google Maps and paste the numbers.</div>
+    <button class="btn ghost" id="spHere" type="button">📍 Use my location</button>
+    <div class="err" id="spErr"></div>
+    <button class="btn primary" id="spSave" type="button">Add downwinder</button>
+    <button class="btn ghost" data-close type="button">Cancel</button>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <!--
   ================= SETTINGS YOU CAN EDIT =================
 -->
 <script>
-/* 1) Firebase web config – paste from Firebase console (Project settings → Your apps → Web app).
-      Leave empty for demo mode. */
-window.FIREBASE_CONFIG = {apiKey: "AIzaSyBivvPs0wamD_eL_BjE-GykH9EvbkQzzss",
-  authDomain: "upwind-lifts.firebaseapp.com",
-  projectId: "upwind-lifts",
-  storageBucket: "upwind-lifts.firebasestorage.app",
-  messagingSenderId: "68673296543",
-  appId: "1:68673296543:web:48f66dedeca5883f456aaa"
+/* 1) Firebase web config – paste from Firebase (Project settings → Your apps → Config). Empty = demo mode. */
+window.FIREBASE_CONFIG = {
 };
 
-/* 2) Downwind runs. Add a new block for each new spot.
-      meet   = where everyone meets and leaves the "swap" car (the END of the run)
-      launch = where you drive to and rig (the START of the run)
-      lat/lng = the meeting carpark (used for "near me") */
+/* 2) Built-in downwinders (the crew can add more in the app).
+      meet = the carpark at the FINISH where everyone meets; launch = the START you drive to.
+      lat/lng = the meeting carpark (used for "near me" and the wind forecast). */
 window.SPOTS = [
-  { id:'trigg-floreat', name:'Floreat → Trigg', region:'Perth',
-    meet:'Trigg 3rd carpark', launch:'Floreat Beach', lat:-31.8772, lng:115.7517 }
+  { id:'trigg-floreat',     name:'Floreat → Trigg',    region:'Perth', meet:'Trigg 3rd carpark', launch:'Floreat Beach',    lat:-31.8772, lng:115.7517 },
+  { id:'trigg-swanbourne',  name:'Swanbourne → Trigg', region:'Perth', meet:'Trigg 3rd carpark', launch:'Swanbourne Beach', lat:-31.8772, lng:115.7517 }
 ];
 
-/* 3) Local sponsor ads. Leave empty to show a small "your shop here" placeholder.
-      Example: { name:'Shop name', text:'Short line about the deal', url:'https://...', img:'logo.png', spots:['trigg-floreat'] }
-      Leave out "spots" to show the ad everywhere. */
+/* 3) Your pictures. Put the image files in the repo and add the file names here, e.g. logo:'logo.png'.
+      Empty = simple placeholder line icons. */
+window.IMAGES = { logo:'', kite:'', foil:'', paddle:'' };
+
+/* 4) Local sponsor ads. Example:
+      { name:'Shop name', text:'Short line about the deal', url:'https://...', img:'shop-logo.png', spots:['trigg-floreat'] }
+      Leave out "spots" to show the ad on every run. Empty = "your shop here" placeholder. */
 window.ADS = [
 ];
 window.SHOW_AD_PLACEHOLDER = true;
@@ -260,7 +411,15 @@ const FLEX_OPTS = [1,5,10,15,30,45,60];
 const FLEX_DEFAULT = 15;
 const NEAR_KM = 40;
 const MAX_IN_RUN = 8;
-const SPOTS = window.SPOTS || [];
+const CHAT_MAX = 60;
+const NTFY = 'https://ntfy.sh/';
+const SPORTS = [
+  { id:'kite',   label:'Kiting'   },
+  { id:'foil',   label:'Foiling'  },
+  { id:'paddle', label:'Paddling' }
+];
+const BUILTIN_SPOTS = window.SPOTS || [];
+const IMAGES = window.IMAGES || {};
 const $ = id => document.getElementById(id);
 
 /* ---------- helpers ---------- */
@@ -274,11 +433,19 @@ const toMin = t => { const [h,m] = (t||'0:0').split(':').map(Number); return h*6
 const nice = t => { let [h,m] = t.split(':').map(Number); const ap = h>=12?'pm':'am'; h = h%12||12; return h+':'+pad(m)+ap; };
 const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const el = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text!=null) e.textContent = text; return e; };
-const rid = () => Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const rid = (n=10) => { const a = crypto.getRandomValues(new Uint8Array(n)); return Array.from(a, b => 'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join(''); };
 const flexOf = x => (x && Number.isFinite(x.flex)) ? x.flex : 30;
 const fits = (a, b) => Math.abs(toMin(a.time)-toMin(b.time)) <= Math.min(flexOf(a), flexOf(b));
 const flexLabel = m => m===60 ? '±1 hr' : '±'+m+' min';
 const safeUrl = u => (typeof u==='string' && /^https:\/\//i.test(u)) ? u : null;
+const safeImg = u => (typeof u==='string' && u && !/^\s*javascript:/i.test(u)) ? u : null;
+const sportOf = id => SPORTS.find(s=>s.id===id);
+function icon(name, cls='ic'){
+  const img = safeImg(IMAGES[name]);
+  if(img){ const i = el('img', cls); i.src = img; i.alt = ''; return i; }
+  const ns='http://www.w3.org/2000/svg'; const s=document.createElementNS(ns,'svg'); s.setAttribute('class',cls);
+  const u=document.createElementNS(ns,'use'); u.setAttribute('href','#i-'+name); s.append(u); return s;
+}
 function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),2600); }
 function intlPhone(p){ let d=(p||'').replace(/[^\d+]/g,''); if(d.startsWith('+')) return d.slice(1); if(d.startsWith('0')) return '61'+d.slice(1); return d; }
 function contactBtns(phone, msg){
@@ -293,6 +460,20 @@ function contactBtns(phone, msg){
 function nextSlot(){ const d=new Date(); let m=d.getHours()*60+d.getMinutes(); m=Math.ceil((m+10)/15)*15; if(m>=24*60) m=23*60+45; return pad(Math.floor(m/60))+':'+pad(m%60); }
 function km(a,b,c,d){ const R=6371, r=x=>x*Math.PI/180; const dl=r(c-a), dn=r(d-b);
   const h=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
+const COMPASS = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+const compass = d => COMPASS[Math.round(((d%360)+360)%360/22.5)%16];
+function arrow(dir){ const a = el('span','arrow','↓'); a.style.transform = `rotate(${Math.round(dir)}deg)`; a.title = 'from '+compass(dir); return a; }
+const windClass = kn => kn<8?'w0':kn<14?'w1':kn<25?'w2':kn<32?'w3':'w4';
+
+/* ---------- push alerts via ntfy ---------- */
+function notify(targets, title, message){
+  const seen = new Set();
+  targets.forEach(t => {
+    if(!t || !t.ntfy || t.id===DB?.uid || seen.has(t.ntfy)) return;
+    seen.add(t.ntfy);
+    fetch(NTFY, { method:'POST', body: JSON.stringify({ topic:t.ntfy, title, message, click: location.href.split('#')[0], tags:['ocean'] }) }).catch(()=>{});
+  });
+}
 
 /* ---------- data layer: Firebase or local demo ---------- */
 async function makeFirebaseDB(cfg){
@@ -307,12 +488,7 @@ async function makeFirebaseDB(cfg){
     const off = au.onAuthStateChanged(auth, u => { if(u){ off(); res(u); } });
     au.signInAnonymously(auth).catch(rej);
   });
-  const runs = fs.collection(db,'runs'), bl = fs.collection(db,'bludges');
-  const edit = (id, fn) => fs.runTransaction(db, async tx => {
-    const ref = fs.doc(db,'runs',id); const snap = await tx.get(ref);
-    if(!snap.exists()) throw new Error('That run was cancelled.');
-    const patch = fn(snap.data()); if(patch==='DELETE') tx.delete(ref); else if(patch) tx.update(ref, patch);
-  });
+  const runs = fs.collection(db,'runs'), bl = fs.collection(db,'bludges'), sp = fs.collection(db,'spots');
   return {
     uid: user.uid,
     subscribe(fromDate, cb){
@@ -321,9 +497,18 @@ async function makeFirebaseDB(cfg){
       const u2 = fs.onSnapshot(fs.query(bl,   fs.where('date','>=',fromDate)), s => { B = s.docs.map(d=>({id:d.id, ...d.data()})); cb(A,B); }, e => cb(null,null,e));
       return () => { u1(); u2(); };
     },
-    addRun: r => fs.addDoc(runs, {...r, createdAt: Date.now()}),
+    subscribeProfiles(cb){ return fs.onSnapshot(fs.collection(db,'profiles'), s => cb(s.docs.map(d=>({id:d.id, ...d.data()}))), () => {}); },
+    setProfile: (p) => fs.setDoc(fs.doc(db,'profiles',user.uid), p),
+    subscribeSpots(cb){ return fs.onSnapshot(sp, s => cb(s.docs.map(d=>({id:d.id, ...d.data(), custom:true}))), () => {}); },
+    addSpot: s => fs.addDoc(sp, {...s, createdAt: Date.now()}),
+    deleteSpot: id => fs.deleteDoc(fs.doc(db,'spots',id)),
+    addRun: r => fs.addDoc(runs, {...r, createdAt: Date.now()}).then(ref => ref.id),
     deleteRun: id => fs.deleteDoc(fs.doc(db,'runs',id)),
-    editRun: edit,
+    editRun: (id, fn) => fs.runTransaction(db, async tx => {
+      const ref = fs.doc(db,'runs',id); const snap = await tx.get(ref);
+      if(!snap.exists()) throw new Error('That run was cancelled.');
+      const patch = fn(snap.data()); if(patch==='DELETE') tx.delete(ref); else if(patch) tx.update(ref, patch);
+    }),
     addBludge: r => fs.addDoc(bl, {...r, createdAt: Date.now()}),
     deleteBludge: id => fs.deleteDoc(fs.doc(db,'bludges',id))
   };
@@ -331,20 +516,24 @@ async function makeFirebaseDB(cfg){
 
 function makeDemoDB(){
   const KEY='uwl_demo_db';
-  const load = () => store.get(KEY) || {runs:{}, bludges:{}};
+  const load = () => Object.assign({runs:{}, bludges:{}, spots:{}, profiles:{}}, store.get(KEY) || {});
   const listeners = new Set();
   const save = d => { store.set(KEY,d); listeners.forEach(f=>f()); };
   window.addEventListener('storage', e => { if(e.key===KEY) listeners.forEach(f=>f()); });
   let uid = store.get('uwl_demo_uid'); if(!uid){ uid = rid(); store.set('uwl_demo_uid', uid); }
+  const list = (o) => Object.entries(o).map(([id,v])=>({id,...v}));
   return {
     uid,
     subscribe(fromDate, cb){
-      const f = () => { const d=load();
-        cb(Object.entries(d.runs).map(([id,v])=>({id,...v})).filter(x=>x.date>=fromDate),
-           Object.entries(d.bludges).map(([id,v])=>({id,...v})).filter(x=>x.date>=fromDate)); };
+      const f = () => { const d=load(); cb(list(d.runs).filter(x=>x.date>=fromDate), list(d.bludges).filter(x=>x.date>=fromDate)); };
       listeners.add(f); setTimeout(f,0); return () => listeners.delete(f);
     },
-    async addRun(r){ const d=load(); d.runs[rid()]={...r, createdAt:Date.now()}; save(d); },
+    subscribeProfiles(cb){ const f = () => cb(list(load().profiles)); listeners.add(f); setTimeout(f,0); return () => listeners.delete(f); },
+    async setProfile(p){ const d=load(); d.profiles[uid]=p; save(d); },
+    subscribeSpots(cb){ const f = () => cb(list(load().spots).map(s=>({...s, custom:true}))); listeners.add(f); setTimeout(f,0); return () => listeners.delete(f); },
+    async addSpot(s){ const d=load(); d.spots[rid()]={...s, createdAt:Date.now()}; save(d); },
+    async deleteSpot(id){ const d=load(); delete d.spots[id]; save(d); },
+    async addRun(r){ const d=load(); const id=rid(); d.runs[id]={...r, createdAt:Date.now()}; save(d); return id; },
     async deleteRun(id){ const d=load(); delete d.runs[id]; save(d); },
     async editRun(id, fn){ const d=load(); const r=d.runs[id]; if(!r) throw new Error('That run was cancelled.');
       const patch = fn(JSON.parse(JSON.stringify(r))); if(patch==='DELETE') delete d.runs[id]; else if(patch) Object.assign(r, patch); save(d); },
@@ -355,12 +544,83 @@ function makeDemoDB(){
 
 /* ---------- state ---------- */
 let DB = null;
-let me = store.get('uwl_me') || null;
-let spot = SPOTS.find(s => s.id === store.get('uwl_spot')) || null;
+let me = store.get('uwl_me') || {};
+if(!me.ntfy){ me.ntfy = 'upwind-' + rid(14); store.set('uwl_me', me); }
+let CUSTOM_SPOTS = [];
+const allSpots = () => [...BUILTIN_SPOTS, ...CUSTOM_SPOTS];
+let spotId = store.get('uwl_spot');
+let spot = null;
 let day = ymd(new Date());
 let RUNS = [], BLUDGES = [];
 let runFlex = store.get('uwl_flex_run') ?? FLEX_DEFAULT;
 let bludgeFlex = store.get('uwl_flex_bludge') ?? FLEX_DEFAULT;
+let showAllSports = store.get('uwl_all_sports') ?? false;
+const openChats = new Set();
+const PHOTOS = {};   // uid -> small jpeg data URL
+const okPhoto = u => typeof u==='string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(u) && u.length < 60000;
+function avatar(id, cls='av'){ const u = PHOTOS[id]; if(!okPhoto(u)) return null; const i = el('img', cls); i.src = u; i.alt=''; return i; }
+const chatDrafts = {};
+const hasProfile = () => !!(me.name && me.phone);
+
+/* ---------- wind (Open-Meteo forecast model) ---------- */
+const WIND = {};   // spot id -> {at, hours: Map('YYYY-MM-DD HH' -> {s,g,d}), now:{s,g,d}}
+async function loadWind(s){
+  const cached = WIND[s.id];
+  if(cached && Date.now()-cached.at < 30*60*1000) return cached;
+  const vars = 'wind_speed_10m,wind_direction_10m,wind_gusts_10m';
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${s.lat}&longitude=${s.lng}&current=${vars}&hourly=${vars}&wind_speed_unit=kn&timezone=auto&forecast_days=7`;
+  try{
+    const j = await (await fetch(url)).json();
+    const hours = new Map();
+    (j.hourly?.time||[]).forEach((t,i) => hours.set(t.slice(0,10)+' '+t.slice(11,13),
+      { s:j.hourly.wind_speed_10m[i], g:j.hourly.wind_gusts_10m[i], d:j.hourly.wind_direction_10m[i] }));
+    const c = j.current || {};
+    const w = { at:Date.now(), hours, now: c.wind_speed_10m!=null ? { s:c.wind_speed_10m, g:c.wind_gusts_10m, d:c.wind_direction_10m } : null };
+    WIND[s.id] = w; return w;
+  }catch(e){ return null; }
+}
+function windAt(date, time){
+  const w = spot && WIND[spot.id]; if(!w) return null;
+  let h = Math.round(toMin(time)/60); if(h>23) h=23;
+  return w.hours.get(date+' '+pad(h)) || null;
+}
+const windText = x => `${Math.round(x.s)} kn ${compass(x.d)}, gusting ${Math.round(x.g)}`;
+function dayPeak(date){
+  const w = spot && WIND[spot.id]; if(!w) return null;
+  let best = null;
+  for(let h=9; h<=18; h++){ const x = w.hours.get(date+' '+pad(h)); if(x && (!best || x.s>best.s)) best = x; }
+  return best;
+}
+function renderWind(){
+  const box = $('wind');
+  const w = spot && WIND[spot.id];
+  if(!w || !w.hours.size){ box.hidden = true; return; }
+  box.hidden = false; box.innerHTML='';
+  const today = day===ymd(new Date());
+  if(today && w.now){
+    const n = el('div','wind-now');
+    n.append(el('span',null,'Now'), arrow(w.now.d));
+    const b = el('b', null, Math.round(w.now.s)+' kn'); n.append(b);
+    n.append(el('span', null, compass(w.now.d)+' · gusting '+Math.round(w.now.g)));
+    box.append(n);
+  }
+  const strip = el('div','strip');
+  const nowH = new Date().getHours();
+  for(let h=7; h<=19; h++){
+    if(today && h < nowH) continue;
+    const x = w.hours.get(day+' '+pad(h)); if(!x) continue;
+    const c = el('div','hr '+windClass(x.s));
+    const hl = h===12?'12pm':h>12?(h-12)+'pm':h+'am';
+    c.append(el('div','h',hl), arrow(x.d), el('div','s',Math.round(x.s)), el('div','g','g'+Math.round(x.g)));
+    strip.append(c);
+  }
+  box.append(strip);
+  const src = el('div','wind-src');
+  src.append(document.createTextNode('Forecast knots at '+spot.meet+' · model data by '));
+  const a = el('a',null,'Open-Meteo.com'); a.href='https://open-meteo.com/'; a.target='_blank'; a.rel='noopener';
+  src.append(a, document.createTextNode(' – check your usual forecast & a live station too.'));
+  box.append(src);
+}
 
 /* ---------- ads ---------- */
 function renderAd(target){
@@ -371,42 +631,84 @@ function renderAd(target){
     const url = safeUrl(a.url);
     const card = el(url?'a':'div','ad real');
     if(url){ card.href=url; card.target='_blank'; card.rel='noopener sponsored'; }
-    if(a.img){ const im=el('img'); im.src=a.img; im.alt=''; card.append(im); } else card.append(el('div','ad-ico','🏄'));
+    const img = safeImg(a.img);
+    if(img){ const im=el('img'); im.src=img; im.alt=''; card.append(im); } else { const i=el('div','ad-ico'); i.append(icon('wave')); card.append(i); }
     const t = el('div'); t.append(el('small',null,'Local sponsor'), el('b',null,a.name||''), el('span',null,a.text||''));
     card.append(t); box.append(card);
   } else if(window.SHOW_AD_PLACEHOLDER){
     const card = el('div','ad');
-    card.append(el('div','ad-ico','🏄'));
-    const t = el('div'); t.append(el('small',null,'Sponsor spot'), el('b',null,'Your windsport shop here'), el('span',null,'Local kite, wing & SUP businesses – reach the crew where they plan their sessions.'));
+    const i=el('div','ad-ico'); i.append(icon('wave')); card.append(i);
+    const t = el('div'); t.append(el('small',null,'Sponsor spot'), el('b',null,'Your windsport shop here'), el('span',null,'Local kite, foil & paddle businesses – reach the crew where they plan their sessions.'));
     card.append(t); box.append(card);
   }
 }
+
+/* ---------- header + sport ---------- */
+function updateHeader(){
+  $('logo').innerHTML=''; $('logo').append(icon('kite','ic logo'));
+  $('meBtn').textContent = hasProfile() ? '👤 '+me.name : '👤 Set name';
+  const sp = sportOf(me.sport);
+  const sb = $('sportBtn');
+  if(sp){ sb.hidden=false; sb.innerHTML=''; sb.append(icon(sp.id), document.createTextNode(' '+sp.label+' ▾')); }
+  else sb.hidden = true;
+  if(spot){
+    $('spotBtn').innerHTML=''; $('spotBtn').append(document.createTextNode('📍 '+spot.name), el('u',null,'change'));
+    $('how').textContent = `Meet at ${spot.meet}, leave a car, drive together to ${spot.launch}, ride back – then grab the car you left.`;
+  }
+  const rb = $('runBtn'); rb.innerHTML=''; rb.append(icon(sp?sp.id:'kite'), document.createTextNode(" I'm doing the run – find a car buddy"));
+}
+function sportButtons(container, onPick){
+  container.innerHTML='';
+  SPORTS.forEach(s => {
+    const b = el('button','sport'+(me.sport===s.id?' on':'')); b.type='button';
+    b.append(icon(s.id), el('span',null,s.label));
+    b.onclick = () => onPick(s.id);
+    container.append(b);
+  });
+}
+function setSport(id){
+  me.sport = id; store.set('uwl_me', me);
+  updateHeader(); render();
+}
+function renderSportAsk(){
+  const box = $('sportAsk'); box.innerHTML='';
+  if(me.sport) return;
+  const c = el('div','sport-card');
+  c.append(el('h3',null,'What are you riding?'), el('p',null,'So we can match you with people doing the same run at the same pace. Change it any time up top.'));
+  const g = el('div','sports'); sportButtons(g, setSport); c.append(g);
+  box.append(c);
+}
+$('sportBtn').onclick = () => openProfile();
 
 /* ---------- spot picker ---------- */
 function showPicker(sorted){
   document.body.classList.add('picking');
   $('spotBtn').textContent = '📍 Choose a downwinder';
   const list = $('spotList'); list.innerHTML='';
-  (sorted || SPOTS.map(s=>({s}))).forEach(({s,d}) => {
+  const rows = sorted || allSpots().map(s=>({s})).sort((a,b)=>(a.s.region||'').localeCompare(b.s.region||'') || a.s.name.localeCompare(b.s.name));
+  rows.forEach(({s,d}) => {
+    const wrap = el('div','spot-wrap');
     const b = el('button','card spot'); b.type='button';
-    const t = el('div'); t.append(el('b',null,s.name), el('span',null,`Meet ${s.meet} · drive to ${s.launch}`));
+    const t = el('div'); t.append(el('b',null,s.name), el('span',null,`${s.region?s.region+' · ':''}meet ${s.meet}`));
     b.append(t);
     if(d!=null) b.append(el('span','km', d<1?'here':Math.round(d)+' km'));
     b.onclick = () => chooseSpot(s);
-    list.append(b);
+    wrap.append(b);
+    if(s.custom && DB && s.ownerId===DB.uid){
+      const x = el('button','linkish spot-del','remove'); x.type='button';
+      x.onclick = async e => { e.stopPropagation(); if(confirm('Remove '+s.name+' for everyone?')){ await DB.deleteSpot(s.id); toast('Removed'); } };
+      wrap.append(x);
+    }
+    list.append(wrap);
   });
   renderAd('adPicker');
 }
-function chooseSpot(s){
-  spot = s; store.set('uwl_spot', s.id);
+async function chooseSpot(s){
+  spot = s; spotId = s.id; store.set('uwl_spot', s.id);
   document.body.classList.remove('picking');
   updateHeader(); render();
-  if(!me) ensureMe();
-}
-function updateHeader(){
-  if(!spot) return;
-  $('spotBtn').innerHTML=''; $('spotBtn').append(document.createTextNode('📍 '+spot.name), el('u',null,'change'));
-  $('how').textContent = `Meet at ${spot.meet}, leave a car, drive together to ${spot.launch}, kite back – then grab the car you left.`;
+  if(!hasProfile()) openProfile();
+  await loadWind(s); if(spot===s) render();
 }
 $('spotBtn').onclick = () => showPicker();
 $('locateBtn').onclick = () => {
@@ -415,10 +717,38 @@ $('locateBtn').onclick = () => {
   msg.textContent='Finding you…';
   navigator.geolocation.getCurrentPosition(pos => {
     const {latitude:la, longitude:lo} = pos.coords;
-    const sorted = SPOTS.map(s=>({s, d:km(la,lo,s.lat,s.lng)})).sort((a,b)=>a.d-b.d);
-    if(sorted.length && sorted[0].d <= NEAR_KM){ msg.textContent=''; chooseSpot(sorted[0].s); toast('📍 '+sorted[0].s.name); }
-    else { msg.textContent = sorted.length ? `No runs set up near you yet – nearest is ${Math.round(sorted[0].d)} km away.` : 'No runs set up yet.'; showPicker(sorted); }
+    const sorted = allSpots().map(s=>({s, d:km(la,lo,s.lat,s.lng)})).sort((a,b)=>a.d-b.d);
+    const near = sorted.filter(x=>x.d<=NEAR_KM);
+    if(near.length===1){ msg.textContent=''; chooseSpot(near[0].s); toast('📍 '+near[0].s.name); }
+    else if(near.length>1){ msg.textContent=`${near.length} downwinders near you:`; showPicker(sorted); }
+    else { msg.textContent = sorted.length ? `None set up near you yet – nearest is ${Math.round(sorted[0].d)} km away. Add yours!` : 'None set up yet – add one!'; showPicker(sorted); }
   }, () => { msg.textContent='Couldn’t get your location – pick from the list.'; }, {enableHighAccuracy:false, timeout:10000, maximumAge:600000});
+};
+
+/* ---------- add spot ---------- */
+$('addSpotBtn').onclick = () => {
+  if(!hasProfile()){ openProfile(); return; }
+  ['spLaunch','spMeet','spRegion','spCoords'].forEach(i=>$(i).value=''); $('spErr').textContent='';
+  openModal('spotModal');
+};
+$('spHere').onclick = () => {
+  if(!navigator.geolocation){ $('spErr').textContent='Location isn’t available – paste the numbers instead.'; return; }
+  $('spErr').textContent='Getting your location…';
+  navigator.geolocation.getCurrentPosition(p => { $('spCoords').value = p.coords.latitude.toFixed(5)+', '+p.coords.longitude.toFixed(5); $('spErr').textContent=''; },
+    () => { $('spErr').textContent='Couldn’t get your location – paste the numbers instead.'; }, {enableHighAccuracy:true, timeout:15000});
+};
+$('spSave').onclick = async () => {
+  const launch=$('spLaunch').value.trim(), meet=$('spMeet').value.trim(), region=$('spRegion').value.trim();
+  const m = $('spCoords').value.match(/(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);
+  if(!launch || !meet){ $('spErr').textContent='Add the start and the finish carpark.'; return; }
+  if(!m){ $('spErr').textContent='Add the carpark location (tap “Use my location” or paste lat, lng).'; return; }
+  const lat=+m[1], lng=+m[2];
+  if(Math.abs(lat)>90 || Math.abs(lng)>180){ $('spErr').textContent='Those numbers don’t look like a location.'; return; }
+  const name = `${launch.replace(/ beach$/i,'')} → ${meet.replace(/ \d*(st|nd|rd|th)? ?car ?park$/i,'').replace(/ carpark$/i,'')}`;
+  try{
+    await DB.addSpot({ name:name.slice(0,60), launch, meet, region, lat, lng, ownerId:DB.uid, addedBy:me.name });
+    closeModals(); toast('Added '+name+' 🤙');
+  }catch(e){ $('spErr').textContent='Couldn’t save – check your connection.'; }
 };
 
 /* ---------- days ---------- */
@@ -432,21 +762,46 @@ function renderDays(){
     const top = el('b', null, i===0?'Today':i===1?'Tmrw':DOW[d.getDay()]);
     if(RUNS.some(r=>r.spot===spot?.id && r.date===key)) top.append(el('i','dot'));
     b.append(top, el('span', null, d.getDate()+'/'+(d.getMonth()+1)));
+    const pk = dayPeak(key);
+    if(pk){ const w = el('span','wk'); w.append(document.createTextNode(Math.round(pk.s)+'kn '), arrow(pk.d)); b.append(w); }
     b.onclick = () => { day = key; render(); };
     wrap.append(b);
   }
 }
 
 /* ---------- board ---------- */
-const inRun = (r, id) => (r.members||[]).some(m=>m.id===id) || (r.bludgers||[]).some(m=>m.id===id);
+const inRun = (r, id) => [...(r.members||[]), ...(r.bludgers||[]), ...(r.riders||[])].some(m=>m.id===id);
+const runSport = r => r.sport || (r.members&&r.members[0]&&r.members[0].sport) || null;
+const everyone = r => [...(r.members||[]), ...(r.bludgers||[]), ...(r.riders||[])];
+const seatsLeft = r => (r.seats||0) - (r.riders||[]).length;
+function personChip(m, myId, bludger){
+  const c = el('span','p'+(bludger?' bludger':'')+(m.id===myId?' me':''));
+  const av = avatar(m.id);
+  if(av) c.append(av);
+  else if(bludger) c.append(document.createTextNode('🎒 '));
+  else if(sportOf(m.sport)) c.append(icon(m.sport));
+  c.append(document.createTextNode((bludger?'':' ')+(m.id===myId?'You':m.name)));
+  return c;
+}
 function render(){
   if(!spot || !DB) return;
+  updateHeader();
+  renderSportAsk();
   renderDays();
+  renderWind();
   const myId = DB.uid;
-  const runs = RUNS.filter(r=>r.spot===spot.id && r.date===day).sort((a,b)=>toMin(a.time)-toMin(b.time));
+  const allRuns = RUNS.filter(r=>r.spot===spot.id && r.date===day).sort((a,b)=>toMin(a.time)-toMin(b.time));
+  const runs = (showAllSports || !me.sport) ? allRuns : allRuns.filter(r => r.shuttle || runSport(r)===me.sport || inRun(r,myId));
+  const hidden = allRuns.length - runs.length;
   const blds = BLUDGES.filter(b=>b.spot===spot.id && b.date===day).sort((a,b)=>toMin(a.time)-toMin(b.time));
   const myBl = blds.filter(b=>b.ownerId===myId);
   const otherBl = blds.filter(b=>b.ownerId!==myId);
+
+  /* filter toggle */
+  const fb = $('filterBtn');
+  if(me.sport && (hidden || showAllSports)){
+    fb.hidden=false; fb.textContent = showAllSports ? 'Only '+sportOf(me.sport).label.toLowerCase() : `Show all sports (${hidden} more)`;
+  } else fb.hidden = true;
 
   /* my bludge requests */
   const mb = $('myBludge'); mb.innerHTML='';
@@ -459,9 +814,14 @@ function render(){
       const x = el('button','btn ghost small','Cancel'); x.type='button';
       x.onclick = async () => { await DB.deleteBludge(b.id); toast('Removed'); };
       top.append(tm, x); c.append(top);
-      const ms = runs.filter(r => fits(r,b) && !inRun(r,myId));
+      const ms = allRuns.filter(r => fits(r,b) && !inRun(r,myId) && (!r.shuttle || seatsLeft(r)>0));
       if(ms.length) ms.forEach(r => {
         const m = el('div','match');
+        if(r.shuttle){
+          m.append(el('p',null,`🚐 ${r.members[0].name} can run you down at ${nice(r.time)} – ${seatsLeft(r)} seat${seatsLeft(r)>1?'s':''} free.`));
+          const g = el('button','btn primary small','Grab a seat'); g.type='button'; g.onclick = () => grabSeat(r);
+          m.append(g); c.append(m); return;
+        }
         m.append(el('p',null,`✅ ${(r.members||[]).map(x=>x.name).join(' & ')} ${r.members.length>1?'are':'is'} doing the run at ${nice(r.time)}.`));
         const go = el('button','btn primary small','Ask to tag along'); go.type='button';
         go.onclick = () => tagAlong(r); m.append(go); c.append(m);
@@ -474,56 +834,16 @@ function render(){
   /* runs */
   const rw = $('runs'); rw.innerHTML='';
   if(!runs.length){
-    const e = el('div','card empty'); e.append(el('span','big','🌬️'), document.createTextNode('No runs posted for this day yet – be the first.'));
+    const e = el('div','card empty'); e.append(el('span','big','🌬️'), document.createTextNode(hidden ? 'No '+sportOf(me.sport).label.toLowerCase()+' runs yet – other sports are out though.' : 'No runs posted for this day yet – be the first.'));
     rw.append(e);
   }
-  runs.forEach(r => {
-    const members = r.members||[], bludgers = r.bludgers||[];
-    const mine = members.some(m=>m.id===myId), myBludge = bludgers.some(m=>m.id===myId);
-    const c = el('div','card'+(mine||myBludge?' mine':''));
-    const top = el('div','top');
-    const tm = el('div','time', nice(r.time)); tm.append(el('span','flex-tag', flexLabel(flexOf(r))));
-    const ok = members.length >= 2;
-    top.append(tm, el('span','state '+(ok?'go':'wait'), ok ? `🤙 ${members.length} cars – good to go` : 'Needs 1 more car'));
-    c.append(top);
-
-    const ppl = el('div','people');
-    members.forEach(m => ppl.append(el('span','p'+(m.id===myId?' me':''), '🚗 '+(m.id===myId?'You':m.name))));
-    bludgers.forEach(m => ppl.append(el('span','p bludger'+(m.id===myId?' me':''), '🎒 '+(m.id===myId?'You':m.name))));
-    c.append(ppl);
-    if(r.note) c.append(el('div','note','📝 '+r.note));
-
-    if(mine || myBludge){
-      const others = [...members, ...bludgers].filter(m=>m.id!==myId);
-      others.forEach(o => {
-        const line = el('div','person-line'); line.append(el('span',null,(bludgers.includes(o)?'🎒 ':'🚗 ')+o.name));
-        line.append(contactBtns(o.phone, `Hi ${o.name}, ${me?me.name:''} here – see you at ${spot.meet} at ${nice(r.time)} for the downwinder 🪁`));
-        c.append(line);
-      });
-      if(mine){
-        const near = otherBl.filter(b => fits(b, r));
-        if(near.length) c.append(el('div','nudge', `🎒 Keen to bludge a lift around then: ${near.map(b=>b.name+' (~'+nice(b.time)+')').join(', ')}`));
-      }
-      const row = el('div','row');
-      const leave = el('button','btn ghost small', members.length===1 && mine && !bludgers.length ? 'Cancel run' : 'Leave run'); leave.type='button';
-      leave.onclick = () => leaveRun(r);
-      row.append(leave); c.append(row);
-    } else {
-      const row = el('div','row');
-      if(members.length < MAX_IN_RUN){
-        const j = el('button','btn primary grow','🚗 Join with my car'); j.type='button';
-        j.onclick = () => joinRun(r); row.append(j);
-      }
-      c.append(row);
-    }
-    rw.append(c);
-  });
+  runs.forEach(r => rw.append(runCard(r, myId, otherBl)));
 
   renderAd('adBoard');
 
   /* other bludgers */
   const bh = $('bludgeHead'), bw = $('bludgers'); bh.innerHTML=''; bw.innerHTML='';
-  const waiting = otherBl.filter(b => !runs.some(r => inRun(r, b.ownerId)));
+  const waiting = otherBl.filter(b => !allRuns.some(r => inRun(r, b.ownerId)));
   if(waiting.length){
     bh.append(el('h2', null, 'Keen to bludge a lift'));
     waiting.forEach(b => {
@@ -531,24 +851,144 @@ function render(){
       const top = el('div','top');
       const tm = el('div','time sm','~'+nice(b.time)); tm.append(el('span','flex-tag', flexLabel(flexOf(b))));
       top.append(tm, el('div',null,'🎒 '+b.name)); c.append(top);
-      const myRun = runs.find(r => (r.members||[]).some(m=>m.id===myId) && fits(r,b));
-      if(myRun){ const cb = contactBtns(b.phone, `Hi ${b.name}, ${me?me.name:''} here – we're doing the run at ${nice(myRun.time)}, tag along in Upwind Lifts!`); cb.style.marginTop='10px'; c.append(cb); }
+      const myRun = allRuns.find(r => (r.members||[]).some(m=>m.id===myId) && fits(r,b));
+      if(myRun){ const cb = contactBtns(b.phone, `Hi ${b.name}, ${me.name||''} here – we're doing the run at ${nice(myRun.time)}, tag along in Upwind Lifts!`); cb.style.marginTop='10px'; c.append(cb); }
       bw.append(c);
     });
   }
 }
 
+function shuttleCard(r, myId){
+  const driver = (r.members||[])[0] || {}, riders = r.riders||[];
+  const isDriver = driver.id===myId, iAmIn = riders.some(x=>x.id===myId);
+  const free = seatsLeft(r);
+  const c = el('div','card shuttle'+(isDriver||iAmIn?' mine':''));
+  const top = el('div','top');
+  const tm = el('div','time', nice(r.time));
+  top.append(tm, el('span','state '+(free>0?'go':'wait'), free>0 ? `${free} seat${free>1?'s':''} free` : 'Full'));
+  c.append(top);
+  { const t = el('div','shuttle-tag'); const av = avatar(driver.id); if(av) t.append(av, document.createTextNode(' ')); t.append(document.createTextNode(`🚐 ${isDriver?'You’re':driver.name+'’s'} running people down – not riding`)); c.append(t); }
+  const w = windAt(r.date, r.time);
+  if(w){ const rwd = el('div','runwind'); rwd.append(arrow(w.d), document.createTextNode(' '+windText(w))); c.append(rwd); }
+  const ppl = el('div','people');
+  riders.forEach(m => { const ch = el('span','p rider'+(m.id===myId?' me':'')); const av=avatar(m.id); ch.append(av || document.createTextNode('🧍 '), document.createTextNode((av?' ':'')+(m.id===myId?'You':m.name))); ppl.append(ch); });
+  for(let i=0;i<free;i++) ppl.append(el('span','p','Free seat'));
+  c.append(ppl);
+  if(r.note) c.append(el('div','note','📝 '+r.note));
+  if(isDriver || iAmIn){
+    everyone(r).filter(m=>m.id!==myId).forEach(o => {
+      const line = el('div','person-line'); const who = el('span','who'); const av = avatar(o.id,'av lg'); who.append(av || document.createTextNode(o.id===driver.id?'🚐 ':'🧍 '), document.createTextNode(o.name)); line.append(who);
+      line.append(contactBtns(o.phone, `Hi ${o.name}, ${me.name||''} here – ${nice(r.time)} lift from ${spot.meet} to ${spot.launch}.`));
+      c.append(line);
+    });
+    const row = el('div','row');
+    const b = el('button','btn ghost small', isDriver ? 'Cancel my lift' : 'Give up my seat'); b.type='button';
+    b.onclick = () => isDriver ? cancelShuttle(r) : leaveRun(r);
+    row.append(b); c.append(row);
+  } else if(free>0){
+    const row = el('div','row');
+    const g = el('button','btn primary grow','Grab a seat'); g.type='button'; g.onclick = () => grabSeat(r);
+    row.append(g); c.append(row);
+  }
+  c.append(chatBox(r, myId));
+  return c;
+}
+
+function runCard(r, myId, otherBl){
+  if(r.shuttle) return shuttleCard(r, myId);
+  const members = r.members||[], bludgers = r.bludgers||[];
+  const mine = members.some(m=>m.id===myId), myBludge = bludgers.some(m=>m.id===myId);
+  const c = el('div','card'+(mine||myBludge?' mine':''));
+  const top = el('div','top');
+  const tm = el('div','time', nice(r.time)); tm.append(el('span','flex-tag', flexLabel(flexOf(r))));
+  const ok = members.length >= 2;
+  top.append(tm, el('span','state '+(ok?'go':'wait'), ok ? `🤙 ${members.length} cars – good to go` : 'Needs 1 more car'));
+  c.append(top);
+  const w = windAt(r.date, r.time);
+  if(w){ const rwd = el('div','runwind'); rwd.append(arrow(w.d), document.createTextNode(' '+windText(w))); c.append(rwd); }
+
+  const ppl = el('div','people');
+  members.forEach(m => ppl.append(personChip(m, myId, false)));
+  bludgers.forEach(m => ppl.append(personChip(m, myId, true)));
+  c.append(ppl);
+  if(r.note) c.append(el('div','note','📝 '+r.note));
+
+  if(mine || myBludge){
+    everyone(r).filter(m=>m.id!==myId).forEach(o => {
+      const line = el('div','person-line'); const who = el('span','who'); const av = avatar(o.id,'av lg'); who.append(av || document.createTextNode(bludgers.includes(o)?'🎒 ':'🚗 '), document.createTextNode(o.name)); line.append(who);
+      line.append(contactBtns(o.phone, `Hi ${o.name}, ${me.name||''} here – see you at ${spot.meet} at ${nice(r.time)} for the downwinder.`));
+      c.append(line);
+    });
+    if(mine){
+      const near = otherBl.filter(b => fits(b, r));
+      if(near.length) c.append(el('div','nudge', `🎒 Keen to bludge a lift around then: ${near.map(b=>b.name+' (~'+nice(b.time)+')').join(', ')}`));
+    }
+    const row = el('div','row');
+    const leave = el('button','btn ghost small', members.length===1 && mine && !bludgers.length ? 'Cancel run' : 'Leave run'); leave.type='button';
+    leave.onclick = () => leaveRun(r);
+    row.append(leave); c.append(row);
+  } else {
+    const row = el('div','row');
+    if(members.length < MAX_IN_RUN){
+      const j = el('button','btn primary grow','🚗 Join with my car'); j.type='button';
+      j.onclick = () => joinRun(r); row.append(j);
+    }
+    c.append(row);
+  }
+  c.append(chatBox(r, myId));
+  return c;
+}
+
+function chatBox(r, myId){
+  const chat = r.chat || [];
+  const box = el('div','chat');
+  const open = openChats.has(r.id);
+  const tg = el('button','chat-toggle', (open?'▾ ':'▸ ')+'💬 Chat'+(chat.length?` (${chat.length})`:'')); tg.type='button';
+  tg.onclick = () => { open ? openChats.delete(r.id) : openChats.add(r.id); render(); };
+  box.append(tg);
+  if(!open) return box;
+  const msgs = el('div','msgs');
+  if(!chat.length) msgs.append(el('div','note','No messages yet – “running 5 late”, “bring the pump”…'));
+  chat.slice(-30).forEach(m => {
+    const d = el('div','msg'+(m.uid===myId?' me':''));
+    d.append(el('b',null,m.uid===myId?'You':m.name), document.createTextNode(m.text));
+    const t = new Date(m.ts); d.append(el('time',null,pad(t.getHours())+':'+pad(t.getMinutes())));
+    msgs.append(d);
+  });
+  box.append(msgs);
+  setTimeout(()=>{ msgs.scrollTop = msgs.scrollHeight; },0);
+  const form = el('div','chat-in');
+  const inp = el('input'); inp.placeholder='Message the run'; inp.maxLength=200; inp.value = chatDrafts[r.id]||'';
+  inp.oninput = () => { chatDrafts[r.id] = inp.value; };
+  const send = el('button','btn sea small','Send'); send.type='button';
+  const go = async () => {
+    const text = inp.value.trim(); if(!text) return;
+    if(!hasProfile()){ openProfile(); return; }
+    send.disabled = true;
+    try{
+      await DB.editRun(r.id, d => ({ chat: [...(d.chat||[]), {uid:myId, name:me.name, text, ts:Date.now()}].slice(-CHAT_MAX) }));
+      chatDrafts[r.id]='';
+      notify(everyone(r), `${me.name} · ${nice(r.time)} run`, text);
+    }catch(e){ toast(e.message||'Couldn’t send'); }
+    send.disabled = false;
+  };
+  send.onclick = go; inp.onkeydown = e => { if(e.key==='Enter') go(); };
+  form.append(inp, send); box.append(form);
+  return box;
+}
+
+$('filterBtn').onclick = () => { showAllSports = !showAllSports; store.set('uwl_all_sports', showAllSports); render(); };
+
 /* ---------- actions ---------- */
-const meEntry = () => ({id: DB.uid, name: me.name, phone: me.phone});
+const meEntry = () => ({id: DB.uid, name: me.name, phone: me.phone, sport: me.sport||null, ntfy: me.alerts ? me.ntfy : null});
+const runLabel = r => `${nice(r.time)} ${spot.name}`;
 async function tidyMine(date){
-  // remove my bludge posts and any run I'm alone in for that day
   for(const b of BLUDGES.filter(x=>x.date===date && x.spot===spot.id && x.ownerId===DB.uid)) await DB.deleteBludge(b.id);
 }
 async function joinRun(r){
-  if(!ensureMe(()=>joinRun(r))) return;
+  if(!hasProfile()){ openProfile(()=>joinRun(r)); return; }
   try{
-    // if I'm alone in my own run that day, fold it into this one
-    for(const own of RUNS.filter(x=>x.spot===spot.id && x.date===r.date && x.id!==r.id && (x.members||[]).length===1 && x.members[0].id===DB.uid && !(x.bludgers||[]).length))
+    for(const own of RUNS.filter(x=>!x.shuttle && x.spot===spot.id && x.date===r.date && x.id!==r.id && (x.members||[]).length===1 && x.members[0].id===DB.uid && !(x.bludgers||[]).length && !(x.chat||[]).length))
       await DB.deleteRun(own.id);
     await DB.editRun(r.id, d => {
       const m = d.members||[];
@@ -557,54 +997,112 @@ async function joinRun(r){
       return { members: [...m, meEntry()] };
     });
     await tidyMine(r.date);
+    const n = (r.members||[]).length + 1;
+    notify(everyone(r), `${me.name} joined your run`, `${runLabel(r)} – ${n} cars, good to go 🤙`);
     toast(`You’re in – ${nice(r.time)} at ${spot.meet} 🤙`);
   }catch(e){ toast(e.message || 'Couldn’t join'); }
 }
 async function tagAlong(r){
-  if(!ensureMe(()=>tagAlong(r))) return;
+  if(!hasProfile()){ openProfile(()=>tagAlong(r)); return; }
   try{
     await DB.editRun(r.id, d => {
       const b = d.bludgers||[]; if(b.some(x=>x.id===DB.uid)) return null;
       return { bludgers: [...b, meEntry()] };
     });
     await tidyMine(r.date);
+    notify(r.members||[], `${me.name} wants to tag along (no car)`, `${runLabel(r)} – got a spare seat?`);
     toast('You’re tagging along – message the crew to confirm a seat');
   }catch(e){ toast(e.message || 'Couldn’t tag along'); }
+}
+async function grabSeat(r){
+  if(!hasProfile()){ openProfile(()=>grabSeat(r)); return; }
+  try{
+    await DB.editRun(r.id, d => {
+      const rs = d.riders||[];
+      if(rs.some(x=>x.id===DB.uid)) return null;
+      if(rs.length >= (d.seats||0)) throw new Error('Sorry – that car just filled up.');
+      return { riders: [...rs, meEntry()] };
+    });
+    // drop my bludge posts and any solo run I posted that day
+    await tidyMine(r.date);
+    for(const own of RUNS.filter(x=>!x.shuttle && x.spot===spot.id && x.date===r.date && (x.members||[]).length===1 && x.members[0].id===DB.uid && !(x.bludgers||[]).length && !(x.chat||[]).length))
+      await DB.deleteRun(own.id);
+    notify(everyone(r), `${me.name} grabbed a seat`, `${nice(r.time)} lift to ${spot.launch}`);
+    toast(`You’re in ${r.members[0].name}’s car at ${nice(r.time)} 🤙`);
+  }catch(e){ toast(e.message || 'Couldn’t grab that seat'); }
+}
+async function cancelShuttle(r){
+  if((r.riders||[]).length && !confirm('People have seats in your car. Cancel anyway? They’ll get an alert.')) return;
+  try{ await DB.deleteRun(r.id); notify(everyone(r), `${me.name} cancelled the ${nice(r.time)} lift`, 'Sorry! Check Upwind Lifts for another run.'); toast('Lift cancelled'); }
+  catch(e){ toast('Couldn’t cancel'); }
 }
 async function leaveRun(r){
   try{
     await DB.editRun(r.id, d => {
       const members = (d.members||[]).filter(x=>x.id!==DB.uid);
       const bludgers = (d.bludgers||[]).filter(x=>x.id!==DB.uid);
+      if(d.shuttle) return { riders: (d.riders||[]).filter(x=>x.id!==DB.uid) };
       if(!members.length) {
         if(d.ownerId===DB.uid) return 'DELETE';
         return { bludgers };
       }
       const patch = { members, bludgers };
-      if(d.ownerId===DB.uid) patch.ownerId = members[0].id;  // hand the run over
+      if(d.ownerId===DB.uid) patch.ownerId = members[0].id;
       return patch;
     });
-    toast('Done – let the others know');
+    notify(everyone(r), `${me.name} left the run`, runLabel(r));
+    toast('Done – the others have been told');
   }catch(e){ toast(e.message || 'Couldn’t update'); }
 }
 
-/* ---------- profile ---------- */
-function updateMeBtn(){ $('meBtn').textContent = me ? '👤 '+me.name : '👤 Set name'; }
+/* ---------- profile + alerts ---------- */
 function openModal(id){ $(id).classList.add('open'); }
 function closeModals(){ document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open')); }
 document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if(e.target===m || e.target.hasAttribute('data-close')) closeModals(); }));
-let afterMe = null;
-function ensureMe(then){
-  if(me && me.name && me.phone) return true;
+let afterMe = null, pickSport = null;
+function openProfile(then){
   afterMe = then || null;
-  $('meName').value = me?.name||''; $('mePhone').value = me?.phone||''; $('meErr').textContent='';
-  openModal('meModal'); return false;
+  $('meName').value = me.name||''; $('mePhone').value = me.phone||''; $('meErr').textContent='';
+  pickSport = me.sport||null;
+  const draw = () => { const g=$('meSports'); g.innerHTML=''; SPORTS.forEach(s => { const b=el('button','sport'+(pickSport===s.id?' on':'')); b.type='button'; b.append(icon(s.id), el('span',null,s.label)); b.onclick=()=>{ pickSport=s.id; draw(); }; g.append(b); }); };
+  draw();
+  pendingPhoto = undefined; drawPhoto(PHOTOS[DB?.uid] || null);
+  $('topicCode').textContent = me.ntfy;
+  $('alertsOn').checked = !!me.alerts;
+  openModal('meModal');
 }
-$('meBtn').onclick = () => { afterMe=null; $('meName').value=me?.name||''; $('mePhone').value=me?.phone||''; $('meErr').textContent=''; openModal('meModal'); };
+$('meBtn').onclick = () => openProfile();
+let pendingPhoto;   // undefined = unchanged, null = removed, string = new
+function drawPhoto(u){ const b=$('photoPrev'); b.innerHTML=''; if(okPhoto(u)){ const i=el('img'); i.src=u; i.alt=''; b.append(i); } else b.textContent='🙂'; }
+$('photoIn').onchange = e => {
+  const f = e.target.files && e.target.files[0]; if(!f) return;
+  const img = new Image(); const url = URL.createObjectURL(f);
+  img.onload = () => {
+    const S = 128, c = document.createElement('canvas'); c.width = c.height = S;
+    const side = Math.min(img.width, img.height);
+    c.getContext('2d').drawImage(img, (img.width-side)/2, (img.height-side)/2, side, side, 0, 0, S, S);
+    pendingPhoto = c.toDataURL('image/jpeg', 0.72); drawPhoto(pendingPhoto); URL.revokeObjectURL(url);
+  };
+  img.onerror = () => { toast('Couldn’t read that photo'); URL.revokeObjectURL(url); };
+  img.src = url; e.target.value='';
+};
+$('photoDel').onclick = () => { pendingPhoto = null; drawPhoto(null); };
+$('copyTopic').onclick = async () => { try{ await navigator.clipboard.writeText(me.ntfy); toast('Topic copied'); }catch(e){ toast('Select the topic and copy it'); } };
+$('testAlert').onclick = async () => {
+  try{
+    await fetch(NTFY, { method:'POST', body: JSON.stringify({ topic: me.ntfy, title:'Upwind Lifts', message:'Alerts are working 🤙', click: location.href.split('#')[0], tags:['ocean'] }) });
+    toast('Test sent – check ntfy');
+  }catch(e){ toast('Couldn’t send – check your connection'); }
+};
 $('meSave').onclick = () => {
   const name = $('meName').value.trim(), phone = $('mePhone').value.trim();
   if(!name || phone.replace(/\D/g,'').length < 8){ $('meErr').textContent='Please add your name and a mobile number.'; return; }
-  me = {name, phone}; store.set('uwl_me', me); updateMeBtn(); closeModals(); render();
+  me = {...me, name, phone, sport: pickSport || me.sport || null, alerts: $('alertsOn').checked};
+  store.set('uwl_me', me); closeModals(); render(); updateHeader();
+  if(DB && pendingPhoto !== undefined){
+    DB.setProfile({ name, photo: pendingPhoto || null }).catch(()=>toast('Photo didn’t save – try again'));
+    pendingPhoto = undefined;
+  }
   if(afterMe){ const f=afterMe; afterMe=null; f(); }
 };
 
@@ -624,11 +1122,19 @@ const dayLabel = () => { const [y,m,d]=day.split('-').map(Number); const dt=new 
 /* ---------- I'm doing the run ---------- */
 function runMatches(){
   const t = $('runTime').value; const box = $('runMatches'); box.innerHTML='';
+  const w = t ? windAt(day, t) : null; $('runWind').textContent = w ? 'Forecast then: '+windText(w) : '';
   if(!t) return;
-  const ms = RUNS.filter(r => r.spot===spot.id && r.date===day && !inRun(r,DB.uid) && fits(r,{time:t, flex:runFlex}) && (r.members||[]).length<MAX_IN_RUN)
+  const ms = RUNS.filter(r => r.spot===spot.id && r.date===day && !inRun(r,DB.uid) && fits(r,{time:t, flex:runFlex})
+                         && (r.shuttle ? seatsLeft(r)>0 : ((r.members||[]).length<MAX_IN_RUN && (!me.sport || !runSport(r) || runSport(r)===me.sport))))
                  .sort((a,b)=>Math.abs(toMin(a.time)-toMin(t))-Math.abs(toMin(b.time)-toMin(t)));
   ms.forEach(r => {
     const m = el('div','match');
+    if(r.shuttle){
+      m.append(el('p', null, `🚐 ${r.members[0].name} can run you down at ${nice(r.time)} – leave your car here, no swap needed.`));
+      const g = el('button','btn primary small','Grab a seat'); g.type='button';
+      g.onclick = async () => { closeModals(); await grabSeat(r); };
+      m.append(g); box.append(m); return;
+    }
     const names = (r.members||[]).map(x=>x.name).join(' & ');
     m.append(el('p', null, `✅ ${names} ${r.members.length>1?'are':'is'} doing the run at ${nice(r.time)}${r.members.length<2?' and needs another car':''}.`));
     const b = el('button','btn primary small','🚗 Join with my car'); b.type='button';
@@ -638,7 +1144,7 @@ function runMatches(){
   $('runSave').textContent = ms.length ? 'None suit – post my own run' : 'Post my run';
 }
 function openRun(){
-  if(!ensureMe(openRun)) return;
+  if(!hasProfile()){ openProfile(openRun); return; }
   $('runSub').textContent = `${dayLabel()} · meet at ${spot.meet}`;
   $('runTime').value = day===ymd(new Date()) ? nextSlot() : '14:00';
   $('runNote').value=''; $('runErr').textContent='';
@@ -652,9 +1158,15 @@ $('runSave').onclick = async () => {
   if(!time){ $('runErr').textContent='Pick a time.'; return; }
   const btn=$('runSave'); btn.disabled=true;
   try{
-    await DB.addRun({spot:spot.id, date:day, time, flex:runFlex, note:$('runNote').value.trim().slice(0,80),
-      ownerId:DB.uid, members:[meEntry()], bludgers:[]});
-    closeModals(); toast('Run posted – you’ll see when someone joins 🪁');
+    const run = {spot:spot.id, date:day, time, flex:runFlex, sport:me.sport||null, note:$('runNote').value.trim().slice(0,80),
+      ownerId:DB.uid, members:[meEntry()], bludgers:[], chat:[]};
+    await DB.addRun(run);
+    closeModals(); toast('Run posted – you’ll hear when someone joins');
+    // let people waiting around then know
+    const waitingBludgers = BLUDGES.filter(b => b.spot===spot.id && b.date===day && fits(b, run));
+    const soloRuns = RUNS.filter(r => !r.shuttle && r.spot===spot.id && r.date===day && (r.members||[]).length===1 && fits(r, run) && (!me.sport || !runSport(r) || runSport(r)===me.sport));
+    notify([...waitingBludgers.map(b=>({id:b.ownerId, ntfy:b.ntfy})), ...soloRuns.flatMap(r=>r.members)],
+      `${me.name} posted a run at ${nice(time)}`, `${spot.name} – jump in on Upwind Lifts`);
   }catch(e){ $('runErr').textContent='Couldn’t post – check your connection.'; }
   btn.disabled=false;
 };
@@ -663,9 +1175,15 @@ $('runSave').onclick = async () => {
 function bludgeMatches(){
   const t = $('bludgeTime').value; const box = $('bludgeMatches'); box.innerHTML='';
   if(!t) return;
-  RUNS.filter(r => r.spot===spot.id && r.date===day && !inRun(r,DB.uid) && fits(r,{time:t, flex:bludgeFlex}))
+  RUNS.filter(r => r.spot===spot.id && r.date===day && !inRun(r,DB.uid) && fits(r,{time:t, flex:bludgeFlex}) && (!r.shuttle || seatsLeft(r)>0))
       .forEach(r => {
         const m = el('div','match');
+        if(r.shuttle){
+          m.append(el('p', null, `🚐 ${r.members[0].name} can run you down at ${nice(r.time)}.`));
+          const g = el('button','btn primary small','Grab a seat'); g.type='button';
+          g.onclick = async () => { closeModals(); await grabSeat(r); };
+          m.append(g); box.append(m); return;
+        }
         m.append(el('p', null, `✅ ${(r.members||[]).map(x=>x.name).join(' & ')} – run at ${nice(r.time)}.`));
         const b = el('button','btn primary small','Ask to tag along'); b.type='button';
         b.onclick = async () => { closeModals(); await tagAlong(r); };
@@ -673,7 +1191,7 @@ function bludgeMatches(){
       });
 }
 function openBludge(){
-  if(!ensureMe(openBludge)) return;
+  if(!hasProfile()){ openProfile(openBludge); return; }
   $('bludgeSub').textContent = `${dayLabel()} · from ${spot.meet}`;
   $('bludgeTime').value = day===ymd(new Date()) ? nextSlot() : '14:00';
   $('bludgeErr').textContent='';
@@ -686,16 +1204,46 @@ $('bludgeSave').onclick = async () => {
   const time = $('bludgeTime').value;
   if(!time){ $('bludgeErr').textContent='Pick a time.'; return; }
   try{
-    await DB.addBludge({spot:spot.id, date:day, time, flex:bludgeFlex, name:me.name, phone:me.phone, ownerId:DB.uid});
+    await DB.addBludge({spot:spot.id, date:day, time, flex:bludgeFlex, name:me.name, phone:me.phone, sport:me.sport||null, ntfy: me.alerts?me.ntfy:null, ownerId:DB.uid});
     closeModals(); toast('Posted – the crew can see you’re keen');
   }catch(e){ $('bludgeErr').textContent='Couldn’t post – check your connection.'; }
 };
 
+/* ---------- shuttle offer ---------- */
+let shuttleSeats = 3;
+function openShuttle(){
+  if(!hasProfile()){ openProfile(openShuttle); return; }
+  $('shuttleSub').textContent = `${dayLabel()} · ${spot.meet} → ${spot.launch}`;
+  $('shuttleTime').value = day===ymd(new Date()) ? nextSlot() : '14:00';
+  $('seatOut').textContent = shuttleSeats; $('shuttleNote').value=''; $('shuttleErr').textContent='';
+  openModal('shuttleModal');
+}
+$('shuttleBtn').onclick = openShuttle;
+$('seatMinus').onclick = () => { shuttleSeats=Math.max(1,shuttleSeats-1); $('seatOut').textContent=shuttleSeats; };
+$('seatPlus').onclick  = () => { shuttleSeats=Math.min(6,shuttleSeats+1); $('seatOut').textContent=shuttleSeats; };
+$('shuttleSave').onclick = async () => {
+  const time = $('shuttleTime').value;
+  if(!time){ $('shuttleErr').textContent='Pick a time.'; return; }
+  const btn=$('shuttleSave'); btn.disabled=true;
+  try{
+    const run = {spot:spot.id, date:day, time, flex:30, shuttle:true, seats:shuttleSeats, sport:null,
+      note:$('shuttleNote').value.trim().slice(0,80), ownerId:DB.uid, members:[meEntry()], bludgers:[], riders:[], chat:[]};
+    await DB.addRun(run);
+    closeModals(); toast('Legend 🤙 – lift offered');
+    const waitingBludgers = BLUDGES.filter(b => b.spot===spot.id && b.date===day && fits(b, run));
+    const soloRuns = RUNS.filter(r => !r.shuttle && r.spot===spot.id && r.date===day && (r.members||[]).length===1 && fits(r, run));
+    notify([...waitingBludgers.map(b=>({id:b.ownerId, ntfy:b.ntfy})), ...soloRuns.flatMap(r=>r.members)],
+      `${me.name} can run people down at ${nice(time)}`, `${spot.meet} → ${spot.launch} – ${shuttleSeats} seats. Grab one in Upwind Lifts`);
+  }catch(e){ $('shuttleErr').textContent='Couldn’t post – check your connection.'; }
+  btn.disabled=false;
+};
+
 /* ---------- start ---------- */
-updateMeBtn();
-if(spot) updateHeader(); else showPicker();
+updateHeader();
+spot = BUILTIN_SPOTS.find(s => s.id === spotId) || null;
+if(spot){ updateHeader(); loadWind(spot).then(()=>render()); } else if(!spotId) showPicker();
 (async () => {
-  const cfg = window.FIREBASE_CONFIG || { apiKey: "AIzaSyBivvPs0wamD_eL_BjE-GykH9EvbkQzzss",
+  const cfg = window.FIREBASE_CONFIG || {apiKey: "AIzaSyBivvPs0wamD_eL_BjE-GykH9EvbkQzzss",
   authDomain: "upwind-lifts.firebaseapp.com",
   projectId: "upwind-lifts",
   storageBucket: "upwind-lifts.firebasestorage.app",
@@ -708,6 +1256,17 @@ if(spot) updateHeader(); else showPicker();
     $('runs').innerHTML=''; $('runs').append(el('div','card empty','Couldn’t connect. Check your signal and reload.'));
     console.error(e); return;
   }
+  DB.subscribeProfiles(list => {
+    Object.keys(PHOTOS).forEach(k => delete PHOTOS[k]);
+    list.forEach(p => { if(okPhoto(p.photo)) PHOTOS[p.id] = p.photo; });
+    render();
+  });
+  DB.subscribeSpots(list => {
+    CUSTOM_SPOTS = list.filter(s => Number.isFinite(s.lat) && Number.isFinite(s.lng) && s.name);
+    if(!spot && spotId){ const s = allSpots().find(x=>x.id===spotId); if(s){ spot=s; updateHeader(); loadWind(s).then(()=>render()); } else showPicker(); }
+    if(document.body.classList.contains('picking') && !$('locMsg').textContent) showPicker();
+    render();
+  });
   let unsub = null, subDay = null;
   const sub = () => {
     const today = ymd(new Date());
@@ -721,7 +1280,8 @@ if(spot) updateHeader(); else showPicker();
     });
   };
   sub(); setInterval(sub, 60*1000);
-  if(!me && spot) ensureMe();
+  setInterval(() => { if(spot) loadWind(spot).then(()=>render()); }, 30*60*1000);
+  if(spot && !hasProfile()) openProfile();
 })();
 </script>
 </body>
